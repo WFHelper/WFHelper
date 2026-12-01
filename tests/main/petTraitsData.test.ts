@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { PET_TRAITS } from "../../src/data/petTraits.js";
 
 const HEX = /^#[0-9a-f]{6}$/;
-const LOCALES = ["en", "de", "zh"] as const;
+const LOCALES = ["en", "de", "ja", "zh"] as const;
 
 describe("generated pet trait table", () => {
   it("carries every pet fur colour DE names", () => {
