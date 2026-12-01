@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { overlayMessages, setOverlayLocale } from "../../ipc/overlayI18n";
 import de from "../../src/i18n/de.json";
+import ja from "../../src/i18n/ja.json";
 import zh from "../../src/i18n/zh.json";
 import { en } from "../../src/i18n/en";
 
@@ -36,6 +37,75 @@ const CHINESE_NAMES_IN_ENGLISH = new Set([
   "world.vs",
 ]);
 
+// Names, units and trade shorthand that read the same in Japanese play, so the
+// English fallback is the correct rendering rather than a gap.
+const JAPANESE_NAMES_IN_ENGLISH = new Set([
+  "pt.tab",
+  "arbi.pb.badge",
+  "arbi.clearMap.cellPlain",
+  "arbisched.nodeCountSelected",
+  "stats.aya",
+  "stats.endo",
+  "browse.endoValue",
+  "customCss.placeholder",
+  "mastery.roadmap.xpPerPlat",
+  "rivens.type.archgun",
+  "rivens.type.kitgun",
+  "rivens.type.riven",
+  "rivens.type.zaw",
+  "settings.inventorySourceAleca",
+  "settings.inventorySourceShortManual",
+  "common.prime",
+  "common.rivens",
+  "common.wiki",
+  "drops.kind.dojo",
+  "filters.ducatonator",
+  "market.wfmTitle",
+  "mastery.rankLine",
+  "mastery.roadmap.categoryAccessLine",
+  "mastery.roadmap.xpAmount",
+  "orderbook.rankOption",
+  "orderbook.wtb",
+  "orderbook.wts",
+  "rivens.detail.wfmLink",
+  "rivens.rerollCount",
+  "rivens.mr",
+  "rivens.rivenMod",
+  "settings.creditArbiStatsValue",
+  "settings.creditCommunityValue",
+  "settings.creditGameDataValue",
+  "settings.linuxDisplayX11",
+  "settings.webhookUrlPlaceholder",
+  "settings.channelWebhook",
+  "stats.wfmBadge",
+  "stats.resource.rivenSliver",
+  "stats.resource.vosfor",
+  "stats.resource.cetusWisp",
+  "stats.resource.somaticFibers",
+  "stats.resource.hexenon",
+  "stats.resource.narmerIsoplast",
+  "world.baro.creditsShort",
+  "world.baroKiteer",
+  "world.cycle.fass",
+  "world.cycle.vome",
+  "world.primeResurgence",
+  "world.spBadge",
+  "world.vs",
+  "dailies.groupNightwave",
+  "dailies.task.netracells",
+  "dailies.task.deepArchimedea",
+  "dailies.task.temporalArchimedea",
+  "inventory.value.atLeast",
+  "archon.tauforged",
+  "pet.letter",
+  "marketAlerts.kindBaro",
+  "analysis.unitsShort",
+  "analysis.source.gdpr",
+  "profile.warframe",
+  "profile.syandana",
+  "mastery.viewIncarnon",
+]);
+
 // Same text today, but each names a distinct UI role and must stay free to diverge.
 const ALLOWED_TWINS = new Set(["setup.step.finish", "market.orderSold", "market.orderBought"]);
 
@@ -63,6 +133,7 @@ const placeholders = (value: string): string[] =>
 const TRANSLATIONS: Array<[string, Record<string, string>]> = [
   ["German", de],
   ["Chinese", zh],
+  ["Japanese", ja],
 ];
 
 describe("i18n dictionaries", () => {
@@ -112,8 +183,25 @@ describe("i18n dictionaries", () => {
     expect(untranslated).toEqual([]);
   });
 
+  it("translates every key Japanese is expected to carry", () => {
+    const untranslated = Object.keys(en).filter(
+      (key) =>
+        !(key in ja) &&
+        !ENGLISH_ONLY.includes(key) &&
+        !LANGUAGE_NEUTRAL.test(key) &&
+        !JAPANESE_NAMES_IN_ENGLISH.has(key),
+    );
+
+    expect(untranslated).toEqual([]);
+  });
+
   it("spells ellipses as three ASCII dots", () => {
-    const unicode = [...Object.entries(en), ...Object.entries(de), ...Object.entries(zh)]
+    const unicode = [
+      ...Object.entries(en),
+      ...Object.entries(de),
+      ...Object.entries(ja),
+      ...Object.entries(zh),
+    ]
       .filter(([, value]) => value.includes("…"))
       .map(([key]) => key);
 
@@ -191,7 +279,7 @@ function overlayKeysReferenced(): Set<string> {
 }
 
 describe("overlay messages", () => {
-  const locales = ["en", "de", "zh"];
+  const locales = ["en", "de", "ja", "zh"];
 
   it("names only keys English defines", () => {
     setOverlayLocale("en");

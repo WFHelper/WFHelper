@@ -4,6 +4,7 @@
       "name": {
         "en": "Loka Brown",
         "de": "Loka-Braun",
+        "ja": "ロカ・ブラウン",
         "zh": "世间棕"
       },
       "hex": "#a75e3d"
@@ -12,6 +13,7 @@
       "name": {
         "en": "Harkonar Orange",
         "de": "Harkonar-Orange",
+        "ja": "ハーコナー・オレンジ",
         "zh": "哈库那橙"
       },
       "hex": "#ea4c26"
@@ -20,6 +22,7 @@
       "name": {
         "en": "Sequence Blue",
         "de": "Sequence-Blau",
+        "ja": "シークエンス・ブルー",
         "zh": "序列蓝"
       },
       "hex": "#3f59a2"
@@ -28,6 +31,7 @@
       "name": {
         "en": "Origin Black",
         "de": "Ursprungs-Schwarz",
+        "ja": "オリジン・ブラック",
         "zh": "始源黑"
       },
       "hex": "#0d0b0c"
@@ -36,6 +40,7 @@
       "name": {
         "en": "Ancient Brown",
         "de": "Uralter-Braun",
+        "ja": "エンシェント・ブラウン",
         "zh": "远古棕"
       },
       "hex": "#1b110f"
@@ -44,6 +49,7 @@
       "name": {
         "en": "Hexis Black",
         "de": "Hexis-Schwarz",
+        "ja": "ヘクシス・ブラック",
         "zh": "均衡黑"
       },
       "hex": "#091a28"
@@ -52,6 +58,7 @@
       "name": {
         "en": "Sol Yellow",
         "de": "Sol-Gelb",
+        "ja": "ソル・イエロー",
         "zh": "晞日黄"
       },
       "hex": "#e49138"
@@ -60,6 +67,7 @@
       "name": {
         "en": "Castle Glint",
         "de": "Schloss-Glimmer",
+        "ja": "キャッスル・グリント",
         "zh": "城堡闪"
       },
       "hex": "#9d5813"
@@ -68,6 +76,7 @@
       "name": {
         "en": "Vitreum Brown",
         "de": "Vitreum-Braun",
+        "ja": "ビトリウム・ブラウン",
         "zh": "魔瞳棕"
       },
       "hex": "#733804"
@@ -76,6 +85,7 @@
       "name": {
         "en": "Ogris Red",
         "de": "Ogris-Rot",
+        "ja": "オグリス・レッド",
         "zh": "食人女魔红"
       },
       "hex": "#733b33"
@@ -84,6 +94,7 @@
       "name": {
         "en": "Cargo Yellow",
         "de": "Cargogelb",
+        "ja": "カーゴ・イエロー",
         "zh": "货物黄"
       },
       "hex": "#cf9b21"
@@ -92,6 +103,7 @@
       "name": {
         "en": "Darvo Purple",
         "de": "Darvo-Lila",
+        "ja": "Darvo・パープル",
         "zh": "Darvo 紫"
       },
       "hex": "#6b3287"
@@ -100,6 +112,7 @@
       "name": {
         "en": "Lynx Blue",
         "de": "Lynx-Blau",
+        "ja": "リンクス・ブルー",
         "zh": "山猫蓝"
       },
       "hex": "#3fe6ef"
@@ -108,6 +121,7 @@
       "name": {
         "en": "Cleaver Green",
         "de": "Cleaver-Grün",
+        "ja": "クリーバー・グリーン",
         "zh": "斩肉双刀绿"
       },
       "hex": "#2c3329"
@@ -116,6 +130,7 @@
       "name": {
         "en": "Executioner Grey",
         "de": "Henker-Grau",
+        "ja": "エクセキューショナー・グレー",
         "zh": "行刑者灰"
       },
       "hex": "#98bdc0"
@@ -124,6 +139,7 @@
       "name": {
         "en": "Mesa Yellow",
         "de": "Mesa-Gelb",
+        "ja": "Mesa・イエロー",
         "zh": "和平黄"
       },
       "hex": "#f4e562"
@@ -132,6 +148,7 @@
       "name": {
         "en": "Anti Moa Purple",
         "de": "Anti-MOA-Lila",
+        "ja": "アンチモア・パープル",
         "zh": "逆进恐鸟紫"
       },
       "hex": "#f4e8fb"
@@ -140,6 +157,7 @@
       "name": {
         "en": "Cetus Brown",
         "de": "Cetus-Braun",
+        "ja": "シータス・ブラウン",
         "zh": "希图斯棕"
       },
       "hex": "#7f766e"
@@ -148,6 +166,7 @@
       "name": {
         "en": "Arid Brown",
         "de": "Wüstenbraun",
+        "ja": "アリッド・ブラウン",
         "zh": "Arid 棕"
       },
       "hex": "#3e2419"
@@ -156,6 +175,7 @@
       "name": {
         "en": "Dragonlily Pink",
         "de": "Drachenlilienpink",
+        "ja": "ドラゴンリリー・ピンク",
         "zh": "龙百合粉"
       },
       "hex": "#faebec"
@@ -164,6 +184,7 @@
       "name": {
         "en": "Dawn Pink",
         "de": "Morgen-Rosa",
+        "ja": "ドーン・ピンク",
         "zh": "黎明粉"
       },
       "hex": "#a4222d"
@@ -172,6 +193,7 @@
       "name": {
         "en": "Netherbarrow Beige",
         "de": "Tiefhügel-Beige",
+        "ja": "ネザーバロウ・ベージュ",
         "zh": "幽冥黄"
       },
       "hex": "#7a5b29"
@@ -180,6 +202,7 @@
       "name": {
         "en": "Auricle Green",
         "de": "Auricle-Grün",
+        "ja": "オリクル・グリーン",
         "zh": "魔耳绿"
       },
       "hex": "#365c4e"
@@ -188,6 +211,7 @@
       "name": {
         "en": "Grinlok Brown",
         "de": "Grinlok-Braun",
+        "ja": "グリンロック・ブラウン",
         "zh": "葛恩火枪棕"
       },
       "hex": "#9d8779"
@@ -196,6 +220,7 @@
       "name": {
         "en": "Flesh Brown",
         "de": "Fleischbraun",
+        "ja": "フレッシュ・ブラウン",
         "zh": "肉色棕"
       },
       "hex": "#b9acaa"
@@ -204,6 +229,7 @@
       "name": {
         "en": "Nidus White",
         "de": "Nidus-Weiss",
+        "ja": "Nidus・ホワイト",
         "zh": "Nidus 白"
       },
       "hex": "#aba4ae"
@@ -212,6 +238,7 @@
       "name": {
         "en": "Bombard White",
         "de": "Bombardier-Weiß",
+        "ja": "ボンバード・ホワイト",
         "zh": "轰击者白"
       },
       "hex": "#dddcdc"
@@ -220,6 +247,7 @@
       "name": {
         "en": "Vasca Purple",
         "de": "Vasca-Lila",
+        "ja": "Vasca・パープル",
         "zh": "噬血紫"
       },
       "hex": "#504b5f"
@@ -228,6 +256,7 @@
       "name": {
         "en": "Sandstorm Brown",
         "de": "Sandsturm-Braun",
+        "ja": "サンドストーム・ブラウン",
         "zh": "沙暴棕"
       },
       "hex": "#3f3b36"
@@ -236,6 +265,7 @@
       "name": {
         "en": "Hyacinth Blue",
         "de": "Hyazinthenblau",
+        "ja": "ヒャンシス・ブルー",
         "zh": "风信子蓝"
       },
       "hex": "#12c6d1"
@@ -244,6 +274,7 @@
       "name": {
         "en": "Conculyst Brown",
         "de": "Conculyst-Braun",
+        "ja": "コンキュリスト・ブラウン",
         "zh": "震荡使棕"
       },
       "hex": "#7d3b29"
@@ -252,6 +283,7 @@
       "name": {
         "en": "Draga Blue",
         "de": "Draga-Blau",
+        "ja": "ドラガ・ブルー",
         "zh": "疏浚兵蓝"
       },
       "hex": "#1d3455"
@@ -260,6 +292,7 @@
       "name": {
         "en": "Cephalon Blue",
         "de": "Cephalon-Blau",
+        "ja": "セファロン・ブルー",
         "zh": "中枢蓝"
       },
       "hex": "#44464f"
@@ -268,6 +301,7 @@
       "name": {
         "en": "Volt Blue",
         "de": "Volt-Blau",
+        "ja": "Volt・ブルー",
         "zh": "Volt 蓝"
       },
       "hex": "#5a6279"
@@ -276,6 +310,7 @@
       "name": {
         "en": "Asteroid Grey",
         "de": "Asteroidengrau",
+        "ja": "アステロイド・グレー",
         "zh": "行星灰"
       },
       "hex": "#3a6a6c"
@@ -284,6 +319,7 @@
       "name": {
         "en": "Horizon Pink",
         "de": "Horizont-Rosa",
+        "ja": "ホライゾン・ピンク",
         "zh": "地平粉"
       },
       "hex": "#d45660"
@@ -292,6 +328,7 @@
       "name": {
         "en": "Farbreeze Green",
         "de": "Weitluft-Grün",
+        "ja": "ファーブリーズ・グリーン",
         "zh": "远风绿"
       },
       "hex": "#3e5240"
@@ -300,6 +337,7 @@
       "name": {
         "en": "Sanctum Red",
         "de": "Sanctum-Rot",
+        "ja": "サンクタム・レッド",
         "zh": "圣所红"
       },
       "hex": "#73041d"
@@ -308,6 +346,7 @@
       "name": {
         "en": "Mutalist Brown",
         "de": "Mutalist-Braun",
+        "ja": "ミュータリスト・ブラウン",
         "zh": "异融者棕"
       },
       "hex": "#634535"
@@ -316,6 +355,7 @@
       "name": {
         "en": "Blood Red",
         "de": "Blutrot",
+        "ja": "ブラッド・レッド",
         "zh": "血红"
       },
       "hex": "#4b1013"
@@ -324,6 +364,7 @@
       "name": {
         "en": "Mesa Blue",
         "de": "Mesa-Blau",
+        "ja": "Mesa・ブルー",
         "zh": "Mesa 蓝"
       },
       "hex": "#1f1f53"
@@ -332,6 +373,7 @@
       "name": {
         "en": "Wukong Blue",
         "de": "Wukong-Blau",
+        "ja": "Wukong・ブルー",
         "zh": "Wukong 蓝"
       },
       "hex": "#236d9a"
@@ -340,6 +382,7 @@
       "name": {
         "en": "Lua Grey",
         "de": "Lua-Grau",
+        "ja": "ルア・グレー",
         "zh": "月球灰"
       },
       "hex": "#a3a3a9"
@@ -348,6 +391,7 @@
       "name": {
         "en": "Atlas Red",
         "de": "Atlas-Rot",
+        "ja": "Atlas・レッド",
         "zh": "Atlas 红"
       },
       "hex": "#2f130e"
@@ -356,6 +400,7 @@
       "name": {
         "en": "Regor Green",
         "de": "Regor-Grün",
+        "ja": "Regor・グリーン",
         "zh": "雷工绿"
       },
       "hex": "#031919"
@@ -364,6 +409,7 @@
       "name": {
         "en": "Ancient Green",
         "de": "Uralten-Grün",
+        "ja": "エンシェント・グリーン",
         "zh": "远古绿"
       },
       "hex": "#8fefaa"
@@ -372,6 +418,7 @@
       "name": {
         "en": "Boiler Red",
         "de": "Boiler-Rot",
+        "ja": "ボイラー・レッド",
         "zh": "痈裂者红"
       },
       "hex": "#ea4743"
@@ -380,6 +427,7 @@
       "name": {
         "en": "Banshee Blue",
         "de": "Banshee-Blau",
+        "ja": "バンシー・ブルー",
         "zh": "Banshee 蓝"
       },
       "hex": "#2d3235"
@@ -388,6 +436,7 @@
       "name": {
         "en": "Nekros Black",
         "de": "Nekros-Schwarz",
+        "ja": "Nekros・ブラック",
         "zh": "Nekros 黑"
       },
       "hex": "#141010"
@@ -396,6 +445,7 @@
       "name": {
         "en": "Dreg Red",
         "de": "Dreg-Rot",
+        "ja": "ドレグ・レッド",
         "zh": "无人机红"
       },
       "hex": "#bd3433"
@@ -404,6 +454,7 @@
       "name": {
         "en": "Lua Purple",
         "de": "Lua-Lila",
+        "ja": "ルア・パープル",
         "zh": "皎月紫"
       },
       "hex": "#151120"
@@ -412,6 +463,7 @@
       "name": {
         "en": "Watershed Blue",
         "de": "Wendepunkt-Blau",
+        "ja": "ウォーターシェッド・ブルー",
         "zh": "分水岭蓝"
       },
       "hex": "#0e344a"
@@ -420,6 +472,7 @@
       "name": {
         "en": "Alchemy Black",
         "de": "Alchemie-Schwarz",
+        "ja": "アルケミー・ブラック",
         "zh": "转换黑"
       },
       "hex": "#010101"
@@ -428,6 +481,7 @@
       "name": {
         "en": "Embolist Blue",
         "de": "Embolist-Blau",
+        "ja": "エンボリスト・ブルー",
         "zh": "安柏勒斯蓝"
       },
       "hex": "#21686a"
@@ -436,6 +490,7 @@
       "name": {
         "en": "Sludge Brown",
         "de": "Schlammbraun",
+        "ja": "スラッジ・ブラウン",
         "zh": "淤泥棕"
       },
       "hex": "#120b0e"
@@ -444,6 +499,7 @@
       "name": {
         "en": "Ignis Red",
         "de": "Ignis-Rot",
+        "ja": "イグニス・レッド",
         "zh": "伊格尼斯红"
       },
       "hex": "#71153a"
@@ -452,6 +508,7 @@
       "name": {
         "en": "Manic Black",
         "de": "Manisch-Schwarz",
+        "ja": "マニック・ブラック",
         "zh": "狂躁黑"
       },
       "hex": "#080808"
@@ -460,6 +517,7 @@
       "name": {
         "en": "Asteroid Brown",
         "de": "Asteroid-Braun",
+        "ja": "アステロイド・ブラウン",
         "zh": "小行星棕"
       },
       "hex": "#403627"
@@ -468,6 +526,7 @@
       "name": {
         "en": "Maipal Yellow",
         "de": "Maipal-Gelb",
+        "ja": "マイパル・イエロー",
         "zh": "麦帕黄"
       },
       "hex": "#bc953f"
@@ -476,6 +535,7 @@
       "name": {
         "en": "Naru Blue",
         "de": "Naru-Blau",
+        "ja": "ナル・ブルー",
         "zh": "奈留蓝"
       },
       "hex": "#b4c7b7"
@@ -484,6 +544,7 @@
       "name": {
         "en": "Paskan Crimson",
         "de": "Paskan-Purpur",
+        "ja": "パスカン・クリムゾン",
         "zh": "帕斯坎深红"
       },
       "hex": "#86242c"
@@ -492,6 +553,7 @@
       "name": {
         "en": "Aros Brown",
         "de": "Aros-Braun",
+        "ja": "アロス・ブラウン",
         "zh": "阿罗斯棕"
       },
       "hex": "#a87621"
@@ -500,6 +562,7 @@
       "name": {
         "en": "Thorn Pink",
         "de": "Dornenpink",
+        "ja": "ソーン・ピンク",
         "zh": "荆棘粉"
       },
       "hex": "#aa7065"
@@ -508,6 +571,7 @@
       "name": {
         "en": "Root Black",
         "de": "Wurzelschwarz",
+        "ja": "ルーツ・ブラック",
         "zh": "根系黑"
       },
       "hex": "#121110"
@@ -516,6 +580,7 @@
       "name": {
         "en": "Moss Green",
         "de": "Moosgrün",
+        "ja": "モス・グリーン",
         "zh": "苔藓绿"
       },
       "hex": "#62836d"
@@ -524,6 +589,7 @@
       "name": {
         "en": "Rose Red",
         "de": "Rosenrot",
+        "ja": "ローズ・レッド",
         "zh": "玫瑰红"
       },
       "hex": "#750e16"
@@ -532,6 +598,7 @@
       "name": {
         "en": "Argon Violet",
         "de": "Argon-Violett",
+        "ja": "アーゴン・バイオレット",
         "zh": "氩晶紫"
       },
       "hex": "#503695"
@@ -540,6 +607,7 @@
       "name": {
         "en": "Carbon Grey",
         "de": "Carbon-Grau",
+        "ja": "カーボン・グレー",
         "zh": "碳灰白"
       },
       "hex": "#919686"
@@ -548,6 +616,7 @@
       "name": {
         "en": "Gallium Ash",
         "de": "Gallium-Aschgrau",
+        "ja": "ガリウム・アッシュ",
         "zh": "镓灰"
       },
       "hex": "#2d332e"
@@ -556,6 +625,7 @@
       "name": {
         "en": "Prime Gold",
         "de": "Prime-Gold",
+        "ja": "プライム・ゴールド",
         "zh": "Prime 金"
       },
       "hex": "#7a6839"
@@ -564,6 +634,7 @@
       "name": {
         "en": "Tidal Blue",
         "de": "Gezeitenblau",
+        "ja": "タイダル・ブルー",
         "zh": "潮汐蓝"
       },
       "hex": "#363e60"
@@ -572,6 +643,7 @@
       "name": {
         "en": "Corrupted Gold",
         "de": "Korrumpiertes Gold",
+        "ja": "コラプト・ゴールド",
         "zh": "堕落金"
       },
       "hex": "#a7874d"
@@ -580,6 +652,7 @@
       "name": {
         "en": "Derelict White",
         "de": "Wrack-Weiss",
+        "ja": "デレリクト・ホワイト",
         "zh": "遗迹白"
       },
       "hex": "#b0b2c0"
@@ -588,6 +661,7 @@
       "name": {
         "en": "Liset Grey",
         "de": "Liset-Grau",
+        "ja": "ライセット・グレー",
         "zh": "Liset 灰"
       },
       "hex": "#28282c"
@@ -596,6 +670,7 @@
       "name": {
         "en": "Mirage White",
         "de": "Mirage-Weiss",
+        "ja": "ミラージュ・ホワイト",
         "zh": "Mirage 白"
       },
       "hex": "#3d3d42"
@@ -604,6 +679,7 @@
       "name": {
         "en": "Crewman Grey",
         "de": "Personal-Grau",
+        "ja": "クルーマン・グレー",
         "zh": "船员灰"
       },
       "hex": "#1e1d20"
@@ -612,6 +688,7 @@
       "name": {
         "en": "Evening Purple",
         "de": "Abend-Lila",
+        "ja": "イブニング・パープル",
         "zh": "夜色紫"
       },
       "hex": "#0c0917"
@@ -620,6 +697,7 @@
       "name": {
         "en": "Dusk Pink",
         "de": "Abend-Rosa",
+        "ja": "ダスク・ピンク",
         "zh": "薄暮粉"
       },
       "hex": "#b7283f"
@@ -628,6 +706,7 @@
       "name": {
         "en": "Morning Yellow",
         "de": "Morgen-Gelb",
+        "ja": "モーニング・イエロー",
         "zh": "晨曦黄"
       },
       "hex": "#d08f4e"
@@ -636,6 +715,7 @@
       "name": {
         "en": "Osprey Blue",
         "de": "Drohnenblau",
+        "ja": "オスプレイ・ブルー",
         "zh": "鱼鹰蓝"
       },
       "hex": "#255176"
@@ -644,6 +724,7 @@
       "name": {
         "en": "Rubedo Red",
         "de": "Rubedo-Rot",
+        "ja": "ルビドー・レッド",
         "zh": "红化结晶红"
       },
       "hex": "#92061a"
@@ -652,6 +733,7 @@
       "name": {
         "en": "Mirage Purple",
         "de": "Mirage-Lila",
+        "ja": "Mirage・パープル",
         "zh": "Mirage 紫"
       },
       "hex": "#4f3645"
@@ -660,6 +742,7 @@
       "name": {
         "en": "Princely Gold",
         "de": "Fürstliches Gold",
+        "ja": "プリンスリー・ゴールド",
         "zh": "王子金"
       },
       "hex": "#593918"
@@ -668,6 +751,7 @@
       "name": {
         "en": "Conspirator Green",
         "de": "Verschwörer-Grün",
+        "ja": "コンスピレーター・グリーン",
         "zh": "阴谋者绿"
       },
       "hex": "#2b3a33"
@@ -676,6 +760,7 @@
       "name": {
         "en": "Courtier Red",
         "de": "Höflings-Rot",
+        "ja": "コーティエ・レッド",
         "zh": "朝臣红"
       },
       "hex": "#43120f"
@@ -684,6 +769,7 @@
       "name": {
         "en": "Harbinger Red",
         "de": "Herold-Rot",
+        "ja": "ハービンガー・レッド",
         "zh": "先驱红"
       },
       "hex": "#57140d"
@@ -692,6 +778,7 @@
       "name": {
         "en": "Maggot Pink",
         "de": "Madenpink",
+        "ja": "マゴット・ピンク",
         "zh": "蛆虫粉"
       },
       "hex": "#b64b4c"
@@ -700,6 +787,7 @@
       "name": {
         "en": "Singularity Black",
         "de": "Singularitätschwarz",
+        "ja": "シンギュラリティー・ブラック",
         "zh": "奇点黑"
       },
       "hex": "#101010"
@@ -708,6 +796,7 @@
       "name": {
         "en": "Inaros Brown",
         "de": "Inaros-Braun",
+        "ja": "Inaros・ブラウン",
         "zh": "Inaros 棕"
       },
       "hex": "#af8358"
@@ -716,6 +805,7 @@
       "name": {
         "en": "Executioner Grey",
         "de": "Henker-Grau",
+        "ja": "エクセキューショナー・グレー",
         "zh": "行刑者灰"
       },
       "hex": "#645b48"
@@ -724,6 +814,7 @@
       "name": {
         "en": "Hyacinth Blue",
         "de": "Hyazinthenblau",
+        "ja": "ヒャンシス・ブルー",
         "zh": "风信子蓝"
       },
       "hex": "#645b48"
@@ -732,6 +823,7 @@
       "name": {
         "en": "Regor Green",
         "de": "Regor-Grün",
+        "ja": "Regor・グリーン",
         "zh": "雷工绿"
       },
       "hex": "#645b48"
@@ -740,6 +832,7 @@
       "name": {
         "en": "Sedna Grey",
         "de": "Sedna-Grau",
+        "ja": "セドナ・グレー",
         "zh": "赛德娜灰"
       },
       "hex": "#85858a"
@@ -748,6 +841,7 @@
       "name": {
         "en": "Derelict Black",
         "de": "Wrackschwarz",
+        "ja": "デレリクト・ブラック",
         "zh": "遗迹黑"
       },
       "hex": "#050f11"
@@ -756,6 +850,7 @@
       "name": {
         "en": "Mars Red",
         "de": "Mars-Rot",
+        "ja": "マーズ・レッド",
         "zh": "火星红"
       },
       "hex": "#7a5c4a"
@@ -764,6 +859,7 @@
       "name": {
         "en": "Condroc Brown",
         "de": "Condroc-Braun",
+        "ja": "コンドロク・ブラウン",
         "zh": "秃鹰棕"
       },
       "hex": "#83706b"
@@ -772,6 +868,7 @@
       "name": {
         "en": "Infested Black",
         "de": "Befallenen-Schwarz",
+        "ja": "インフェステッド・ブラック",
         "zh": "Infested 黑"
       },
       "hex": "#0f1a1e"
@@ -780,6 +877,7 @@
       "name": {
         "en": "Star White",
         "de": "Sternenweiss",
+        "ja": "スター・ホワイト",
         "zh": "星辰白"
       },
       "hex": "#e4e4da"
@@ -788,6 +886,7 @@
       "name": {
         "en": "Void Black",
         "de": "Void-Schwarz",
+        "ja": "ボイド・ブラック",
         "zh": "虚空黑"
       },
       "hex": "#050a0c"
@@ -796,6 +895,7 @@
       "name": {
         "en": "Darvo Blue",
         "de": "Darvo-Blau",
+        "ja": "Darvo・ブルー",
         "zh": "Darvo 蓝"
       },
       "hex": "#5f788e"
@@ -804,6 +904,7 @@
       "name": {
         "en": "Ordis Grey",
         "de": "Ordis-Grau",
+        "ja": "Ordis・グレー",
         "zh": "Ordis 灰"
       },
       "hex": "#6f7b89"
@@ -812,6 +913,7 @@
       "name": {
         "en": "Mercury Brown",
         "de": "Merkur-Braun",
+        "ja": "マーキュリー・ブラウン",
         "zh": "水星棕"
       },
       "hex": "#817b6b"
@@ -820,6 +922,7 @@
       "name": {
         "en": "Eris Black",
         "de": "Eris-Schwarz",
+        "ja": "エリス・ブラック",
         "zh": "阋神星黑"
       },
       "hex": "#353230"
@@ -828,6 +931,7 @@
       "name": {
         "en": "Nova Grey",
         "de": "Nova-Grau",
+        "ja": "Nova・グレー",
         "zh": "Nova 灰"
       },
       "hex": "#858a91"
@@ -836,6 +940,7 @@
       "name": {
         "en": "Rhino Brown",
         "de": "Rhino-Braun",
+        "ja": "Rhino・ブラウン",
         "zh": "Rhino 棕"
       },
       "hex": "#7f4633"
@@ -844,6 +949,7 @@
       "name": {
         "en": "Fomorian Grey",
         "de": "Fomorianer-Grau",
+        "ja": "フォーモリアン・グレー",
         "zh": "巨人战舰灰"
       },
       "hex": "#182d35"
@@ -852,6 +958,7 @@
       "name": {
         "en": "Ash Grey",
         "de": "Ash-Grau",
+        "ja": "Ash・グレー",
         "zh": "Ash 灰"
       },
       "hex": "#868f8c"
@@ -860,6 +967,7 @@
       "name": {
         "en": "Earth Brown",
         "de": "Erd-Braun",
+        "ja": "アース・ブラウン",
         "zh": "地球棕"
       },
       "hex": "#806f66"
@@ -868,6 +976,7 @@
       "name": {
         "en": "Corpus Grey",
         "de": "Corpus-Grau",
+        "ja": "コーパス・グレー",
         "zh": "Corpus 灰"
       },
       "hex": "#878f94"
@@ -876,6 +985,7 @@
       "name": {
         "en": "Mud Puddle Brown",
         "de": "Schlammbraun",
+        "ja": "マッドパドル・ブラウン",
         "zh": "泥潭棕"
       },
       "hex": "#19120e"
@@ -884,6 +994,7 @@
       "name": {
         "en": "Hek Green",
         "de": "Hek-Grün",
+        "ja": "Hek・グリーン",
         "zh": "海克绿"
       },
       "hex": "#808b78"
@@ -892,6 +1003,7 @@
       "name": {
         "en": "Ki'Teer Grey",
         "de": "Ki'Teer-Grau",
+        "ja": "Ki'Teer・グレー",
         "zh": "Ki'Teer 灰"
       },
       "hex": "#122227"
@@ -900,6 +1012,7 @@
       "name": {
         "en": "Kril Brown",
         "de": "Kril-Braun",
+        "ja": "Kril・ブラウン",
         "zh": "Kril 棕"
       },
       "hex": "#807a67"
@@ -908,6 +1021,7 @@
       "name": {
         "en": "Gallium Grey",
         "de": "Gallium-Grau",
+        "ja": "ガリウム・グレー",
         "zh": "镓灰"
       },
       "hex": "#84a2b5"
@@ -916,6 +1030,7 @@
       "name": {
         "en": "Grustrag Grey",
         "de": "Grustrag-Grau",
+        "ja": "Grustrag・グレー",
         "zh": "Grustrag 灰"
       },
       "hex": "#84857b"
@@ -924,6 +1039,7 @@
       "name": {
         "en": "Saturn Brown",
         "de": "Saturnbraun",
+        "ja": "サターン・ブラウン",
         "zh": "土星棕"
       },
       "hex": "#7d695a"
@@ -932,6 +1048,7 @@
       "name": {
         "en": "Arid Brown",
         "de": "Wüstenbraun",
+        "ja": "アリッド・ブラウン",
         "zh": "Arid 棕"
       },
       "hex": "#7e6f56"
@@ -940,6 +1057,7 @@
       "name": {
         "en": "Forest Grey",
         "de": "Waldgrau",
+        "ja": "フォレスト・グレー",
         "zh": "森林灰"
       },
       "hex": "#757367"
@@ -948,6 +1066,7 @@
       "name": {
         "en": "Phobos Brown",
         "de": "Phobos-Braun",
+        "ja": "フォボス・ブラウン",
         "zh": "Phobos 棕"
       },
       "hex": "#c8907a"
@@ -956,6 +1075,7 @@
       "name": {
         "en": "Specter White",
         "de": "Phantomweiss",
+        "ja": "スペクター・ホワイト",
         "zh": "魅影白"
       },
       "hex": "#d5e8ed"
@@ -964,6 +1084,7 @@
       "name": {
         "en": "Kavasa White",
         "de": "Kavasa-Weiss",
+        "ja": "カバサ・ホワイト",
         "zh": "喀婆萨 白"
       },
       "hex": "#e8eef0"
@@ -972,6 +1093,7 @@
       "name": {
         "en": "Orokin Gold",
         "de": "Orokin-Gold",
+        "ja": "オロキン・ゴールド",
         "zh": "奥罗金金"
       },
       "hex": "#d0d28f"
@@ -980,6 +1102,7 @@
       "name": {
         "en": "Origin Brown",
         "de": "Ursprungs-Braun",
+        "ja": "オリジン・ブラウン",
         "zh": "奥罗金棕"
       },
       "hex": "#cfd0c3"
@@ -988,6 +1111,7 @@
       "name": {
         "en": "Perrin Blue",
         "de": "Perrin-Blau",
+        "ja": "ペリン・ブルー",
         "zh": "佩兰之蓝"
       },
       "hex": "#050a34"
@@ -996,6 +1120,7 @@
       "name": {
         "en": "Vaykor White",
         "de": "Vaykor-Weiss",
+        "ja": "ベイコー・ホワイト",
         "zh": "勇气之白"
       },
       "hex": "#eed4da"
@@ -1004,6 +1129,7 @@
       "name": {
         "en": "Rakta Red",
         "de": "Rakta-Rot",
+        "ja": "ラクタ・レッド",
         "zh": "绯红之红"
       },
       "hex": "#9e2c4f"
@@ -1012,6 +1138,7 @@
       "name": {
         "en": "Wukong Blue",
         "de": "Wukong-Blau",
+        "ja": "Wukong・ブルー",
         "zh": "Wukong 蓝"
       },
       "hex": "#236d9a"
@@ -1020,6 +1147,7 @@
       "name": {
         "en": "Bombard White",
         "de": "Bombardier-Weiß",
+        "ja": "ボンバード・ホワイト",
         "zh": "轰击者白"
       },
       "hex": "#dddcdc"
@@ -1028,6 +1156,7 @@
       "name": {
         "en": "Manic Black",
         "de": "Manisch-Schwarz",
+        "ja": "マニック・ブラック",
         "zh": "狂躁黑"
       },
       "hex": "#080808"
@@ -1036,6 +1165,7 @@
       "name": {
         "en": "Anyo Grey",
         "de": "Anyo-Grau",
+        "ja": "Anyo・グレー",
         "zh": "安尤灰"
       },
       "hex": "#101e2a"
@@ -1044,6 +1174,7 @@
       "name": {
         "en": "Ambulas Black",
         "de": "Ambulas-Schwarz",
+        "ja": "Ambulas・ブラック",
         "zh": "Ambulas 黑"
       },
       "hex": "#0d1011"
@@ -1052,6 +1183,7 @@
       "name": {
         "en": "Shadow Grey",
         "de": "Schattengrau",
+        "ja": "シャドー・グレー",
         "zh": "暗影灰"
       },
       "hex": "#837c79"
@@ -1060,6 +1192,7 @@
       "name": {
         "en": "Ostron Brown",
         "de": "Ostron-Braun",
+        "ja": "オストロン・ブラウン",
         "zh": "Ostron 棕"
       },
       "hex": "#463428"
@@ -1068,6 +1201,7 @@
       "name": {
         "en": "Sargas Brown",
         "de": "Sargas-Braun",
+        "ja": "Sargas・ブラウン",
         "zh": "Sargas 棕"
       },
       "hex": "#d0a36a"
@@ -1076,6 +1210,7 @@
       "name": {
         "en": "Wyrm Blue",
         "de": "Wyrm-Blau",
+        "ja": "Wyrm・ブルー",
         "zh": "蛟龙蓝"
       },
       "hex": "#96c1d5"
@@ -1084,6 +1219,7 @@
       "name": {
         "en": "Jupiter Brown",
         "de": "Jupiter-Braun",
+        "ja": "ジュピター・ブラウン",
         "zh": "木星棕"
       },
       "hex": "#765338"
@@ -1092,6 +1228,7 @@
       "name": {
         "en": "Phorid Red",
         "de": "Phorid-Rot",
+        "ja": "Phorid・レッド",
         "zh": "Phorid 红"
       },
       "hex": "#743e36"
@@ -1100,6 +1237,7 @@
       "name": {
         "en": "Alad Blue",
         "de": "Alad-Blau",
+        "ja": "Alad・ブルー",
         "zh": "Alad 蓝"
       },
       "hex": "#486a89"
@@ -1108,6 +1246,7 @@
       "name": {
         "en": "Venus Brown",
         "de": "Venus-Braun",
+        "ja": "ビーナス・ブラウン",
         "zh": "金星棕"
       },
       "hex": "#262e37"
@@ -1116,6 +1255,7 @@
       "name": {
         "en": "Lotus Purple",
         "de": "Lotus-Lila",
+        "ja": "Lotus・パープル",
         "zh": "Lotus 紫"
       },
       "hex": "#453f66"
@@ -1124,6 +1264,7 @@
       "name": {
         "en": "Valkyr Brown",
         "de": "Valkyr-Braun",
+        "ja": "Valkyr・ブラウン",
         "zh": "Valkyr 棕"
       },
       "hex": "#7c5b4a"
@@ -1132,6 +1273,7 @@
       "name": {
         "en": "Mirage Red",
         "de": "Mirage-Rot",
+        "ja": "Mirage・レッド",
         "zh": "Mirage 红"
       },
       "hex": "#320e0f"
@@ -1140,6 +1282,7 @@
       "name": {
         "en": "Vandal Blue",
         "de": "Vandal-Blau",
+        "ja": "バンダル・ブルー",
         "zh": "破坏者蓝"
       },
       "hex": "#0b798a"
@@ -1148,6 +1291,7 @@
       "name": {
         "en": "Lotus White",
         "de": "Lotus-Weiss",
+        "ja": "Lotus・ホワイト",
         "zh": "Lotus 白"
       },
       "hex": "#f9f6f5"
@@ -1156,6 +1300,7 @@
       "name": {
         "en": "Jadeleaf Green",
         "de": "Jadeblatt-Grün",
+        "ja": "ジェードリーフ・グリーン",
         "zh": "玉叶绿"
       },
       "hex": "#015501"
@@ -1164,6 +1309,7 @@
       "name": {
         "en": "Tenno Red",
         "de": "Tenno-Rot",
+        "ja": "テンノ・レッド",
         "zh": "Tenno 红"
       },
       "hex": "#bd746d"
@@ -1172,6 +1318,7 @@
       "name": {
         "en": "Nova White",
         "de": "Nova-Weiss",
+        "ja": "Nova・ホワイト",
         "zh": "Nova 白"
       },
       "hex": "#e1e3e6"
@@ -1180,6 +1327,7 @@
       "name": {
         "en": "Brokk Brown",
         "de": "Brokk-Braun",
+        "ja": "ブロック・ブラウン",
         "zh": "Brokk 棕"
       },
       "hex": "#b7715c"
@@ -1188,6 +1336,7 @@
       "name": {
         "en": "Trinity Red",
         "de": "Trinity-Rot",
+        "ja": "Trinity・レッド",
         "zh": "Trinity 红"
       },
       "hex": "#871010"
@@ -1198,6 +1347,7 @@
       "name": {
         "en": "Hyacinth Fur Pattern",
         "de": "Fellmuster: Hyacinth",
+        "ja": "Hyacinth ファーパターン",
         "zh": "风信子毛皮花纹"
       }
     },
@@ -1205,6 +1355,7 @@
       "name": {
         "en": "Strix Fur Pattern",
         "de": "Fellmuster: Strix",
+        "ja": "Strix ファーパターン",
         "zh": "猫头鹰毛皮花纹"
       }
     },
@@ -1212,6 +1363,7 @@
       "name": {
         "en": "Nesyr Fur Pattern",
         "de": "Fellmuster: Nesyr",
+        "ja": "Nesyr ファーパターン",
         "zh": "奈赛尔毛皮花纹"
       }
     },
@@ -1219,6 +1371,7 @@
       "name": {
         "en": "Krest Fur Pattern",
         "de": "Fellmuster: Krest",
+        "ja": "Krest ファーパターン",
         "zh": "克雷斯特毛皮花纹"
       }
     },
@@ -1226,6 +1379,7 @@
       "name": {
         "en": "Vasca Kavat Fur Pattern",
         "de": "Fellmuster: Vasca",
+        "ja": "Vasca キャバットファーパターン",
         "zh": "噬血型库娃毛皮花纹"
       }
     },
@@ -1233,6 +1387,7 @@
       "name": {
         "en": "Deimos Vulpaphyla Pattern",
         "de": "Fellmuster: Deimos Vulpaphyla",
+        "ja": "ダイモス バルパファイラパターン",
         "zh": "火卫二狐帕菲拉花纹"
       }
     },
@@ -1240,6 +1395,7 @@
       "name": {
         "en": "Deimos Predasite Pattern",
         "de": "Fellmuster: Deimos Predasit",
+        "ja": "ダイモス プレデサイトパターン",
         "zh": "火卫二扑猎达赛花纹"
       }
     },
@@ -1247,6 +1403,7 @@
       "name": {
         "en": "Striped Fur Pattern",
         "de": "Fellmuster: Gestreift",
+        "ja": "Striped ファーパターン",
         "zh": "条纹毛皮花纹"
       }
     },
@@ -1254,6 +1411,7 @@
       "name": {
         "en": "Patchy Fur Pattern",
         "de": "Fellmuster: Fleckig",
+        "ja": "Patchy ファーパターン",
         "zh": "块状毛皮花纹"
       }
     },
@@ -1261,6 +1419,7 @@
       "name": {
         "en": "Hound Fur Pattern",
         "de": "Fellmuster: Jagdhund",
+        "ja": "Hound ファーパターン",
         "zh": "猎犬毛皮花纹"
       }
     },
@@ -1268,6 +1427,7 @@
       "name": {
         "en": "Domino Fur Pattern",
         "de": "Fellmuster: Domino",
+        "ja": "Domino ファーパターン",
         "zh": "面具毛皮花纹"
       }
     },
@@ -1275,6 +1435,7 @@
       "name": {
         "en": "Merle Fur Pattern",
         "de": "Fellmuster: Amsel",
+        "ja": "Merle ファーパターン",
         "zh": "鸫鸟毛皮花纹"
       }
     },
@@ -1282,6 +1443,7 @@
       "name": {
         "en": "Lotus Fur Pattern",
         "de": "Fellmuster: Lotus",
+        "ja": "Lotus ファーパターン",
         "zh": "Lotus 毛皮花纹"
       }
     },
@@ -1289,6 +1451,7 @@
       "name": {
         "en": "Mottled Fur Pattern",
         "de": "Fellmuster: Gefleckt",
+        "ja": "Mottled ファーパターン",
         "zh": "杂色毛皮花纹"
       }
     },
@@ -1296,6 +1459,7 @@
       "name": {
         "en": "Brindle Fur Pattern",
         "de": "Fellmuster: Gestreift",
+        "ja": "Brindle ファーパターン",
         "zh": "虎斑毛皮花纹"
       }
     },
@@ -1303,6 +1467,7 @@
       "name": {
         "en": "Tigrol Fur Pattern",
         "de": "Fellmuster: Tigrol",
+        "ja": "Tigrol ファーパターン",
         "zh": "虎古尔毛皮花纹"
       }
     },
@@ -1310,6 +1475,7 @@
       "name": {
         "en": "Helminth Pattern",
         "de": "Helminth-Fellmuster",
+        "ja": "Helminth パターン",
         "zh": "Helminth 花纹"
       }
     }
