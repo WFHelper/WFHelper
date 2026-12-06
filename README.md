@@ -65,6 +65,47 @@ chmod +x WFHelper-*.AppImage
 In a file manager instead: right-click the file, open Properties, then
 Permissions, tick "Allow executing as program" and double-click it.
 
+#### NixOS and Nix
+
+This repository ships a flake, so NixOS users do not need the AppImage. It is
+the only install path here where the system-side setup is declarative: the
+package carries the flags the AppImage needs, and the module can lift the memory
+restriction described under Linux requirements.
+
+Try it without installing:
+
+```
+nix run github:WFHelper/WFHelper
+```
+
+Or add it to a flake-based configuration:
+
+```nix
+{
+  inputs.wfhelper.url = "github:WFHelper/WFHelper";
+  inputs.wfhelper.inputs.nixpkgs.follows = "nixpkgs";
+
+  # in a NixOS module
+  imports = [ inputs.wfhelper.nixosModules.default ];
+  programs.wfhelper.enable = true;
+}
+```
+
+`programs.wfhelper.allowGameMemory` defaults to `true` and sets
+`kernel.yama.ptrace_scope = 0` so the inventory can be read from the running
+game. Set it to `false` to keep the kernel default and use the JSON or
+AlecaFrame import instead. Without the module, add
+`inputs.wfhelper.packages.${pkgs.system}.default` to
+`environment.systemPackages` and set the sysctl yourself, or apply
+`inputs.wfhelper.overlays.default` and use `pkgs.wfhelper`.
+
+The flake pins the release AppImage, so it does not self-update: move the input
+with `nix flake update wfhelper`, or point it at a newer tag, after a release.
+
+Plain AppImages do not run on NixOS, and `appimage-run` is not enough for this
+app: its bubblewrap sandbox places WFHelper in a user namespace, where reading
+the game's memory fails with `EACCES` even when `ptrace_scope` is `0`.
+
 Good to know:
 
 - **Warframe runs through Steam (Proton), Heroic, Lutris, Bottles or Wine.**

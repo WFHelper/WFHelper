@@ -14,7 +14,7 @@ screenshotCaption: The setup wizard. You can change these choices later in Setti
 
 1. Download WFHelper from [GitHub Releases](https://github.com/WFHelper/wfhelper/releases).
 2. On Windows, download the release's `WFHelper-<version>-Setup.exe` and run it. The installer is unsigned, so Windows SmartScreen may show a warning. Make sure the file came from the project's release page, then choose **More info** and **Run anyway**.
-3. On Linux, download the `.AppImage`, mark it executable in your file manager's Properties, and open it. See [Linux setup](#linux-setup) below for screen capture and Steam settings.
+3. On Linux, download the `.AppImage`, mark it executable in your file manager's Properties, and open it. See [Linux setup](#linux-setup) below for screen capture and Steam settings. On NixOS, install the flake instead; the same section has the one-line command.
 4. Choose your language, app size, and theme in the setup wizard, then select **Next**.
 
 You do not need a WFHelper account. You only need a warframe.market sign-in for account features such as managing your listings.
@@ -76,6 +76,8 @@ On Sway, Hyprland, river and niri, WFHelper copies the screen straight from the 
 On GNOME, KDE Plasma and COSMIC, the first capture in a session asks you to share a screen. Select the monitor showing Warframe and allow the request. If you dismiss it, the overlay cannot read the reward screen. That dialog needs the desktop's portal package (the README's Linux requirements list them); log out and back in after installing it. Select **Set up screen capture** in **Settings > Overlays** before you play, so the dialog does not open behind the game.
 
 Keeping your warframe.market sign-in across restarts needs a keyring, such as gnome-keyring, KWallet or KeePassXC with Secret Service turned on. WFHelper uses a running keyring on its own; if it still asks you to sign in after every restart, start it with `--password-store=gnome-libsecret`.
+
+On NixOS, install the flake rather than the AppImage. `nix run github:WFHelper/WFHelper` opens it without installing anything, and in a flake-based configuration `imports = [ inputs.wfhelper.nixosModules.default ]` with `programs.wfhelper.enable = true` installs it, applies the flags above and sets `kernel.yama.ptrace_scope = 0` for the inventory reader. Without the module, add its package and set that sysctl yourself. The AppImage itself does not run on NixOS, and `appimage-run` still cannot read the game's memory because its sandbox puts WFHelper in a user namespace.
 
 Overlays work on X11, XWayland and native Wayland. On native Wayland they use the layer-shell protocol (KDE Plasma, Sway, Hyprland, niri, COSMIC); GNOME does not offer it, so WFHelper uses XWayland there. SteamOS game mode is unsupported.
 
