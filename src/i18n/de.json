@@ -1164,7 +1164,7 @@
   "filters.primeFilterTitle": "Prime-Filter",
   "filters.resetTitle": "Filter zurücksetzen",
   "filters.spares": "Überschuss",
-  "filters.sparesHint": "Ja: mehr im Besitz, als ungebaute Ausrüstung noch braucht",
+  "filters.sparesHint": "Ja: Bauteile oder Arkanas, von denen nach Abzug der reservierten Exemplare noch welche übrig sind",
   "filters.subsumedTitle": "Helminth-Fähigkeit subsumiert",
   "filters.vaultedHint": "Vaulted-Relikte und Prime-Teile",
   "filters.vaultedTitle": "Vaulted oder aktuell farmbar",

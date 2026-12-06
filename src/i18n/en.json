@@ -872,7 +872,7 @@
   "filters.primeFilterTitle": "Prime filter",
   "filters.resetTitle": "Reset filters",
   "filters.spares": "Spares",
-  "filters.sparesHint": "Yes: owned above what unbuilt gear still needs",
+  "filters.sparesHint": "Yes: crafting parts or arcanes with copies left after reservations",
   "filters.subsumedTitle": "Helminth ability subsumed",
   "filters.vaultedHint": "Vaulted relics and prime parts",
   "filters.vaultedTitle": "Vaulted or currently farmable",
