@@ -864,7 +864,7 @@
   "filters.primeFilterTitle": "Prime 筛选",
   "filters.resetTitle": "重置筛选",
   "filters.spares": "多余",
-  "filters.sparesHint": "是：拥有数量超过未制造装备仍需的数量",
+  "filters.sparesHint": "是：扣除预留数量后仍有剩余的部件或赋能",
   "filters.subsumedTitle": "技能已被螟蛭吸收",
   "filters.vaultedHint": "已绝版的遗物和Prime 部件",
   "filters.vaultedTitle": "已绝版或当前可获取",

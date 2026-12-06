@@ -4,11 +4,12 @@ import { componentParentOf } from "./inventory/partConsumers.js";
 import type { SafetyVerdictLookup } from "./inventory/safetyRules.js";
 import { buildMasteryLookup, inheritedMasteryFacts, normalizeLookupKey } from "./masteryLookup.js";
 import type { MasteryFacts } from "./masteryLookup.js";
-import type { FoundryData, ItemDbEntry, MasteryData } from "../types/inventory.js";
+import type { FoundryData, InventoryGroup, ItemDbEntry, MasteryData } from "../types/inventory.js";
 
 interface RowLike {
   name: string;
   internalName?: string;
+  inventoryGroup?: InventoryGroup;
   parentMastered?: boolean;
   parentOwned?: boolean;
   parentClaimable?: boolean;
@@ -23,7 +24,7 @@ interface PartMasteryFlags {
   /** The build this row feeds is finished in the foundry and unclaimed. Unset
    *  rather than false, so a row keeps the shape the mastery pass gave it. */
   parentClaimable?: boolean;
-  /** The row is a build component, the only kind the Spares filter is about. */
+  /** Marks crafting components for the Spares filter. */
   component?: true;
 }
 
@@ -155,7 +156,10 @@ export function attachPartMasteryFlags<T extends RowLike>(
 ): T[] {
   return rows.map((row) => {
     const { component, ...flags } = resolve(row);
-    const verdict = component && row.internalName ? verdicts?.get(row.internalName) : undefined;
+    // Inventory rows already use the rank-specific selection key as internalName.
+    const supportsSpares = component || row.inventoryGroup === "arcanes";
+    const verdict =
+      supportsSpares && row.internalName ? verdicts?.get(row.internalName) : undefined;
     if (
       flags.parentMastered === undefined &&
       flags.parentClaimable === undefined &&

@@ -1,3 +1,4 @@
+import { get } from "svelte/store";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -5,8 +6,10 @@ import {
   buildPartMasteryResolver,
   itemMarksFor,
 } from "../../../src/lib/parentMastery";
+import { matchesSharedFilters } from "../../../src/lib/filters.js";
+import { sharedFilters } from "../../../src/stores/filters.js";
 import type { SafetyVerdict } from "../../../src/lib/inventory/safetyRules";
-import type { ItemDbEntry, MasteryData } from "../../../src/types/inventory";
+import type { InventoryGroup, ItemDbEntry, MasteryData } from "../../../src/types/inventory";
 
 const itemDb = {
   "/W/BratonPrime": {
@@ -233,6 +236,7 @@ describe("attachPartMasteryFlags", () => {
   interface Row {
     name: string;
     internalName?: string;
+    inventoryGroup?: InventoryGroup;
     parentMastered?: boolean;
     spare?: boolean;
   }
@@ -263,7 +267,27 @@ describe("attachPartMasteryFlags", () => {
     expect(forma).toBe(rows[2]);
   });
 
-  it("leaves spare unset on rows that are not build components", () => {
+  it("uses separate safety verdicts for each rank of an arcane", () => {
+    const arcaneRows: (Row & { internalName: string })[] = [
+      { name: "Primary Deadhead", internalName: "/A/Deadhead#0", inventoryGroup: "arcanes" },
+      { name: "Primary Deadhead", internalName: "/A/Deadhead#5", inventoryGroup: "arcanes" },
+    ];
+    const verdicts = new Map<string, SafetyVerdict>([
+      [arcaneRows[0].internalName, { total: 24, reserved: 0, safe: 24, reservations: [] }],
+      [arcaneRows[1].internalName, { total: 2, reserved: 2, safe: 0, reservations: [] }],
+    ]);
+
+    const annotated = attachPartMasteryFlags(arcaneRows, resolve, verdicts);
+    const filters = get(sharedFilters("inventory"));
+    expect(
+      annotated.filter((row) => matchesSharedFilters(row, { ...filters, spares: "yes" })),
+    ).toEqual([expect.objectContaining(arcaneRows[0])]);
+    expect(
+      annotated.filter((row) => matchesSharedFilters(row, { ...filters, spares: "no" })),
+    ).toEqual([expect.objectContaining(arcaneRows[1])]);
+  });
+
+  it("leaves spare unset on other rows that are not build components", () => {
     const withForma: Row[] = [{ name: "Forma", internalName: "/W/Forma" }];
     const verdicts = new Map<string, SafetyVerdict>([
       ["/W/Forma", { total: 9, reserved: 1, safe: 8, reservations: [] }],
