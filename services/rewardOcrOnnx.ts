@@ -94,11 +94,12 @@ export function splitStripRows(mono: Uint8Array, width: number, height: number):
   return out.filter((seg) => seg.y2 - seg.y1 + 1 >= MIN_LINE_HEIGHT).sort((a, b) => a.y1 - b.y1);
 }
 
-/** Restore spaces lost by the CH model at item-name case boundaries. */
+/** Restore spaces lost by the CH model at item-name case boundaries. Latin accents
+ * stay: the matcher folds them, and dropping them would split Spanish/French names. */
 export function cleanOnnxRowText(text: string): string {
   return String(text || "")
-    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
-    .replace(/[^A-Za-z0-9 &'-]/g, " ")
+    .replace(/([a-z\u00df-\u00f6\u00f8-\u00ff0-9])([A-Z\u00c0-\u00d6\u00d8-\u00de])/g, "$1 $2")
+    .replace(/[^A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff0-9 &'-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }

@@ -50,6 +50,29 @@ export interface SortedItem {
   [key: string]: unknown;
 }
 
+/**
+ * Adds the game-language name of each item as an extra pool entry. The alias
+ * carries `canonicalName`, so toCanonicalItem hands back the English item.
+ */
+export function expandLocalizedAliases(items: SortedItem[]): SortedItem[] {
+  const pool: SortedItem[] = [];
+  for (const item of items) {
+    pool.push(item);
+    const localized = typeof item.displayName === "string" ? item.displayName.trim() : "";
+    if (localized && localized !== item.name) {
+      pool.push({ ...item, name: localized, canonicalName: item.name });
+    }
+  }
+  return pool;
+}
+
+/** Undoes expandLocalizedAliases: a localized alias becomes its English item again. */
+export function toCanonicalItem<T extends SortedItem>(item: T): T {
+  const { canonicalName, ...rest } = item;
+  if (typeof canonicalName !== "string") return item;
+  return { ...rest, name: canonicalName } as unknown as T;
+}
+
 interface MatchEntry {
   item: SortedItem;
   pos: number;

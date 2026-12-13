@@ -10,7 +10,7 @@ import {
   type PreCaptureResult,
   type RewardScanSettings,
 } from "./rewardScannerPipeline";
-import type { SortedItem } from "./rewardScannerMatch";
+import { expandLocalizedAliases, toCanonicalItem, type SortedItem } from "./rewardScannerMatch";
 import type { RewardReader } from "./rewardScannerSlotScan";
 import { REFERENCE_WARFRAME_UI_SCALE } from "../config/runtime/overlaySettings";
 
@@ -38,7 +38,8 @@ let sortedItems: SortedItem[] = [];
 
 export function setRelicItems(items: SortedItem[]): void {
   relicItems = Array.isArray(items) ? items : [];
-  sortedItems = [...relicItems].sort((a, b) => b.name.length - a.name.length);
+  // Game-language names join the pool as aliases of the same canonical item.
+  sortedItems = expandLocalizedAliases(relicItems).sort((a, b) => b.name.length - a.name.length);
   log.info(`[RewardScanner] Item list updated: ${relicItems.length} items`);
 }
 
@@ -68,7 +69,7 @@ export async function scanRewardsDetailed(
     return null;
   }
 
-  return runRewardScanPipeline({
+  const scanned = await runRewardScanPipeline({
     preCapture,
     sortedItems,
     settings: {
@@ -79,4 +80,6 @@ export async function scanRewardsDetailed(
     // Windows OCR does not exist off-Windows; pin the cross-platform onnx reader.
     reader: process.platform === "win32" ? scanOptions?.reader : "onnx",
   });
+  if (!scanned) return scanned;
+  return { ...scanned, items: scanned.items.map(toCanonicalItem) };
 }

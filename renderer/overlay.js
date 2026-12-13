@@ -286,7 +286,7 @@ function renderSlot(index) {
   }
 
   slotEl.classList.add("has-item");
-  nameEl.textContent = item.name;
+  nameEl.textContent = item.displayName || item.name;
   nameEl.className = "slot-name";
   rarityEl.textContent = rarityLabel(item.rarity);
   rarityEl.className = `slot-rarity ${rarityClass(item.rarity)}`;
@@ -356,7 +356,7 @@ function updateBestPick() {
   if (bestIndex >= 0) {
     slotElement(bestIndex).classList.add("best-slot");
     const name = document.createElement("span");
-    name.textContent = `${slotState[bestIndex].item.name} - `;
+    name.textContent = `${slotState[bestIndex].item.displayName || slotState[bestIndex].item.name} - `;
     bestEl.appendChild(name);
     appendCurrencyValue(
       bestEl,

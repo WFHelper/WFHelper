@@ -122,13 +122,37 @@ function Get-SoftwareBitmap {
     }
 }
 
-try {
-    $lang   = [Windows.Globalization.Language]::new("en")
-    $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($lang)
+# One engine per language tag, created on first use. A missing language pack falls
+# back to English and says so on stderr (the host logs it), never silently.
+$engines = @{}
+$warnedLangs = @{}
+
+function Get-OcrEngine {
+    param([string]$Tag)
+
+    if (-not $Tag) { $Tag = "en" }
+    if ($engines.ContainsKey($Tag)) { return $engines[$Tag] }
+
+    $engine = $null
+    try {
+        $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new($Tag))
+    } catch {}
+    if ($null -eq $engine -and $Tag -ne "en") {
+        if (-not $warnedLangs.ContainsKey($Tag)) {
+            $warnedLangs[$Tag] = $true
+            [Console]::Error.WriteLine("OCR language pack '$Tag' is not installed; falling back to English")
+        }
+        return Get-OcrEngine -Tag "en"
+    }
     if ($null -eq $engine) {
         $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
     }
-    if ($null -eq $engine) {
+    if ($null -ne $engine) { $engines[$Tag] = $engine }
+    return $engine
+}
+
+try {
+    if ($null -eq (Get-OcrEngine -Tag "en")) {
         [Console]::Out.WriteLine('{"id":"startup","ok":false,"error":"Windows OCR engine unavailable on this system"}')
         [Console]::Out.Flush()
         exit 1
@@ -158,6 +182,7 @@ while ($true) {
     try {
         $req = $trimmed | ConvertFrom-Json
         $bitmap = Get-SoftwareBitmap -ImagePath $req.imagePath -ImageBase64 $req.imageBase64
+        $engine = Get-OcrEngine -Tag ([string]$req.lang)
         $result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
 
         $lines = @()
