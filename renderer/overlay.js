@@ -766,7 +766,7 @@ async function applyRewardItems(payload) {
                   .filter(Boolean)
                   .slice(0, 6)
                   .map((part) => ({
-                    name: part.name || "Part",
+                    name: part.name || t("overlay.reward.partFallback"),
                     imageUrl: part.imageUrl || null,
                     ownedCount: part.ownedCount ?? 0,
                     requiredCount: part.requiredCount ?? 0,

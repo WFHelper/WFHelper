@@ -8,6 +8,7 @@ import { forceEeLogPoll } from "../services/eeLogMonitor";
 import type { ScopedLogger } from "../services/logger";
 import { normalizeRunNotes, normalizeRunTags } from "../services/runAnnotations";
 import { normalizeErrorMessage } from "../config/shared/errors";
+import { mainMessage } from "./overlayI18n";
 
 /** Refresh must always answer: the record is on disk before the wait even starts,
  * so a stuck gzip costs a stale disk-usage figure, not a dead button. */
@@ -165,10 +166,10 @@ export function registerRunTrackerIpc<
     const empty: ImportResultShape<TRunsPayload> = { imported: [], skipped: 0 };
     if (!ctx.mainWindow) return empty;
     const result = await dialog.showOpenDialog(ctx.mainWindow, {
-      title: "Import EE.log",
+      title: mainMessage("dialog.importEeLog", "Import EE.log"),
       filters: [
         { name: "EE.log", extensions: ["log", "txt"] },
-        { name: "All files", extensions: ["*"] },
+        { name: mainMessage("common.allFiles", "All files"), extensions: ["*"] },
       ],
       properties: ["openFile"],
     });
