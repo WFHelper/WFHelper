@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 vi.mock("../../services/logger", () => ({
   withScope: () => ({
@@ -10,7 +10,9 @@ vi.mock("../../services/logger", () => ({
 }));
 
 import { computeAttributeGrade } from "../../services/rivenGrading";
+import { setGameLocale } from "../../services/gameLocale";
 import {
+  getBestAttributes,
   getGoodRollDetail,
   getRivenGoodRollsUpdatedAt,
   setRivenGoodRollsForTest,
@@ -117,5 +119,32 @@ describe("getGoodRollDetail", () => {
   it("returns null for an unlisted weapon and still reports the fetch time", () => {
     expect(getGoodRollDetail("Made Up Weapon")).toBeNull();
     expect(getRivenGoodRollsUpdatedAt()).toBe(UPDATED_AT);
+  });
+});
+
+describe("riven good roll labels in the game language", () => {
+  afterEach(() => {
+    setGameLocale("en");
+  });
+
+  it("localizes displayName, keeps tag and wfmUrlName", () => {
+    setGameLocale("es");
+    const detail = getGoodRollDetail("Lex Prime");
+    expect(detail?.groups[0].mandatory[0]).toEqual({
+      tag: "WeaponCritDamageMod",
+      wfmUrlName: "critical_damage",
+      displayName: "Daño crítico",
+    });
+  });
+
+  it("keeps positives English and maps them to labels", () => {
+    setGameLocale("es");
+    const attrs = getBestAttributes("Lex Prime");
+    expect(attrs?.positives).toContain("Critical Damage");
+    expect(attrs?.labels?.["Critical Damage"]).toBe("Daño crítico");
+  });
+
+  it("sends no labels in English", () => {
+    expect(getBestAttributes("Lex Prime")?.labels).toBeUndefined();
   });
 });

@@ -129,6 +129,21 @@ describe("relic selection planner", () => {
     expect(names()).toContain("Renamed reward");
   });
 
+  it("adds displayName to planner rewards only when the game language translates them", async () => {
+    vi.spyOn(itemDatabase, "localizedNameFields").mockImplementation((uniqueName, english) =>
+      uniqueName === "/Lotus/Test/Translated" ? { displayName: `ES ${english}` } : {},
+    );
+    vi.spyOn(itemDatabase, "lookupItemByNameOrSlug").mockImplementation(((name: string) =>
+      name === "Test reward 0"
+        ? { uniqueName: "/Lotus/Test/Translated", item: { name } }
+        : null) as typeof itemDatabase.lookupItemByNameOrSlug);
+    const { latest, trigger } = makeRewardController();
+    await trigger();
+    const rewards = latest().rows[0].rewards as Array<{ name: string; displayName?: string }>;
+    expect(rewards[0]).toMatchObject({ name: "Test reward 0", displayName: "ES Test reward 0" });
+    expect(rewards[1].displayName).toBeUndefined();
+  });
+
   it("refreshes reward ownership after cached ranking and subtracts foundry blueprints", async () => {
     const { ctx, blueprint, prices, latest, trigger } = makeRewardController();
     await trigger();

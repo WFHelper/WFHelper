@@ -261,7 +261,7 @@
           {#each bestAttrs.positives as attr}
             <span
               class="py-1 px-2 rounded font-display text-xs font-semibold bg-success-bg text-success border border-success-dim"
-              >{attr}</span
+              >{bestAttrs.labels?.[attr] ?? attr}</span
             >
           {/each}
         </div>
@@ -275,7 +275,7 @@
           {#each bestAttrs.negatives as attr}
             <span
               class="py-1 px-2 rounded font-display text-xs font-semibold bg-danger-bg text-danger border border-danger-dim"
-              >{attr}</span
+              >{bestAttrs.labels?.[attr] ?? attr}</span
             >
           {/each}
         </div>
