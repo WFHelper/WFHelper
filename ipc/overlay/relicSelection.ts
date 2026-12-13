@@ -674,10 +674,13 @@ export function createRelicSelectionController(options: OverlayRecommendationCon
         const resolved = itemDatabase.lookupItemByNameOrSlug(reward.name, reward.urlName);
         const uniqueName = resolved?.uniqueName || reward.uniqueName;
         const item = resolved?.item || (uniqueName ? itemDatabase.lookupItem(uniqueName) : null);
+        const name = reward.name || item?.name || reward.urlName || "";
         return {
           rarity: reward.rarity,
           chance: reward.chance,
-          name: reward.name || item?.name || reward.urlName || "",
+          name,
+          // Display only: name stays English, the planner keys prices on it.
+          ...itemDatabase.localizedNameFields(uniqueName, name),
           imageUrl: reward.imageUrl || item?.imageUrl || null,
           ownedCount: owned && uniqueName ? ownedComponentCount(uniqueName, owned) : null,
         };

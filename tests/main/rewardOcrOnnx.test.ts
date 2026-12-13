@@ -79,3 +79,10 @@ describe("cleanOnnxRowText", () => {
     expect(cleanOnnxRowText("Wukong Prime Chassis")).toBe("Wukong Prime Chassis");
   });
 });
+
+describe("cleanOnnxRowText accents", () => {
+  it("keeps Latin accents so the matcher can fold them", () => {
+    expect(cleanOnnxRowText("Neurópticas de Caliban Prime")).toBe("Neurópticas de Caliban Prime");
+    expect(cleanOnnxRowText("PlanodeCañón")).toBe("Planode Cañón");
+  });
+});

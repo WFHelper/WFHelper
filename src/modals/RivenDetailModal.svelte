@@ -483,7 +483,7 @@
                 <span
                   class="font-display text-xs py-0.5 px-1.5 rounded {matched
                     ? 'text-success bg-success-bg font-semibold'
-                    : 'text-text-muted'}">{attr}</span
+                    : 'text-text-muted'}">{bestAttrs.labels?.[attr] ?? attr}</span
                 >
               {/each}
             </div>
@@ -500,7 +500,7 @@
                 <span
                   class="font-display text-xs py-0.5 px-1.5 rounded {matched
                     ? 'text-success bg-success-bg font-semibold'
-                    : 'text-text-muted'}">{attr}</span
+                    : 'text-text-muted'}">{bestAttrs.labels?.[attr] ?? attr}</span
                 >
               {/each}
             </div>

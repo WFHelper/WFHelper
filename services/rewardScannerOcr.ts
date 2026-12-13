@@ -8,6 +8,7 @@ import {
 } from "./ocrServer";
 import type { StructuredOcrResult } from "./ocrServer";
 import { normalizeErrorMessage } from "../config/shared/errors";
+import { getOcrLanguageTag } from "./ocrLanguage";
 
 interface OcrRunnerOptions {
   log?: { warn?: (...args: unknown[]) => void };
@@ -54,7 +55,15 @@ export function createRewardOcrRunner(options: OcrRunnerOptions): OcrRunner {
     return new Promise((resolve, reject) => {
       execFile(
         "powershell",
-        ["-ExecutionPolicy", "Bypass", "-NonInteractive", "-File", ocrScriptPath, imagePath],
+        [
+          "-ExecutionPolicy",
+          "Bypass",
+          "-NonInteractive",
+          "-File",
+          ocrScriptPath,
+          imagePath,
+          getOcrLanguageTag(),
+        ],
         { timeout: timeoutMs, encoding: "utf8" },
         (err, stdout, stderr) => {
           if (err) {
