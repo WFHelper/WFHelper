@@ -12,6 +12,7 @@ import {
   createOverlayWindowsController,
   moveOverlayWindowBy,
   moveWindowBy,
+  resolveOverlayLogicalHeight,
 } from "../../ipc/overlay/windows";
 import type {
   OverlaySavedWindowBounds,
@@ -1704,6 +1705,7 @@ describe("createOverlayWindowBoundsChangeHandler", () => {
 function createResizeProbe(
   windowHeight = 140,
   grantTrim: { width: number; height: number } | null = null,
+  fitHeight = false,
 ) {
   const display = { id: 1, workArea: { x: 0, y: 0, width: 1920, height: 1080 } };
   const saves: OverlaySavedWindowBounds[] = [];
@@ -1790,6 +1792,7 @@ function createResizeProbe(
     overlayWindowFile: "D:\\app\\renderer\\overlay.html",
     windowStateKey: "reward",
     windowHeight,
+    fitHeight,
     onWindowBoundsChanged: (key, bounds) => {
       saves.push(bounds);
       persist(key, bounds);
@@ -1826,6 +1829,39 @@ function createResizeProbe(
   };
 }
 
+describe("resolveOverlayLogicalHeight", () => {
+  const base = { windowHeight: 236, contentHeight: 330 as number | null };
+
+  it("pins to a saved height unless the window fits its height", () => {
+    expect(resolveOverlayLogicalHeight({ ...base, saved: { height: 573 }, fitHeight: false })).toBe(
+      573,
+    );
+    expect(resolveOverlayLogicalHeight({ ...base, saved: { height: 573 }, fitHeight: true })).toBe(
+      330,
+    );
+  });
+
+  it("ignores a saved width only when fitting; otherwise it also pins the height", () => {
+    expect(resolveOverlayLogicalHeight({ ...base, saved: { width: 980 }, fitHeight: false })).toBe(
+      236,
+    );
+    expect(resolveOverlayLogicalHeight({ ...base, saved: { width: 980 }, fitHeight: true })).toBe(
+      330,
+    );
+  });
+
+  it("falls back to the default height before any content is measured", () => {
+    expect(
+      resolveOverlayLogicalHeight({
+        ...base,
+        contentHeight: null,
+        saved: { height: 573 },
+        fitHeight: true,
+      }),
+    ).toBe(236);
+  });
+});
+
 describe("overlay resize", () => {
   afterEach(() => {
     vi.useRealTimers();
@@ -1847,6 +1883,28 @@ describe("overlay resize", () => {
     vi.advanceTimersByTime(300);
     expect(probe.window().getBounds().height).toBe(236);
     expect(probe.saves.every((bounds) => bounds.width == null && bounds.height == null)).toBe(true);
+  });
+
+  it("fitHeight: a saved height never pins the window and a resize saves only the width", () => {
+    const probe = createResizeProbe(236, null, true);
+    probe.ctx.overlaySettings.overlayWindowBounds!.reward = {
+      x: 300,
+      y: 400,
+      displayId: "1",
+      width: 980,
+      height: 573,
+    };
+    probe.controller.positionOverlayWindow();
+    probe.controller.fitOverlayContentHeight(270);
+    expect(probe.window().getBounds()).toMatchObject({ x: 300, y: 400, width: 980, height: 270 });
+    probe.controller.fitOverlayContentHeight(330);
+    expect(probe.window().getBounds().height).toBe(330);
+
+    vi.advanceTimersByTime(1);
+    probe.resizeTo(900, 500);
+    vi.advanceTimersByTime(300);
+    expect(probe.saves.at(-1)).toMatchObject({ width: 900 });
+    expect(probe.saves.at(-1)).not.toHaveProperty("height");
   });
 
   it("saves a drag still pending when the overlay hides and leaves interactive mode", () => {
