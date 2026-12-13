@@ -55,6 +55,23 @@ export function findDisplayById<T extends { id: number | string }>(
   return displays.find((display) => String(display.id) === wanted) || null;
 }
 
+/**
+ * Logical (pre-zoom) window height. A saved manual size pins it, unless the window fits
+ * its height to the content: then only the measured content height (or the default
+ * before the first measure) counts, so a stale saved height can never leave a tall
+ * transparent window over the game.
+ */
+export function resolveOverlayLogicalHeight(input: {
+  saved: { width?: number; height?: number } | null;
+  contentHeight: number | null;
+  windowHeight: number;
+  fitHeight: boolean;
+}): number {
+  const { saved, contentHeight, windowHeight, fitHeight } = input;
+  if (fitHeight) return contentHeight ?? windowHeight;
+  return saved?.height ?? (saved?.width == null ? contentHeight : null) ?? windowHeight;
+}
+
 export function clampIntoArea(
   x: number,
   y: number,
@@ -117,6 +134,8 @@ type OverlayWindowsControllerOptions = {
   topOffset?: number;
   windowWidth?: number;
   windowHeight?: number;
+  /** Height always follows the measured content; a saved or dragged height is never used. */
+  fitHeight?: boolean;
   minWindowWidth?: number;
   minWindowHeight?: number;
   hasShadow?: boolean;
@@ -211,6 +230,7 @@ export function createOverlayWindowsController(options: OverlayWindowsController
     topOffset = OVERLAY_WINDOW_BOUNDS.topMargin,
     windowWidth = OVERLAY_WINDOW_BOUNDS.width,
     windowHeight = OVERLAY_WINDOW_BOUNDS.height,
+    fitHeight = false,
     minWindowWidth = 760,
     minWindowHeight = 160,
     hasShadow,
@@ -383,9 +403,12 @@ export function createOverlayWindowsController(options: OverlayWindowsController
     const scaledHeight = Math.max(
       resizeMinHeight,
       Math.round(
-        (savedBounds?.height ??
-          (savedBounds?.width == null ? contentHeight : null) ??
-          windowHeight) * zoomFactor,
+        resolveOverlayLogicalHeight({
+          saved: savedBounds,
+          contentHeight,
+          windowHeight,
+          fitHeight,
+        }) * zoomFactor,
       ),
     );
     const area = display?.workArea || {
@@ -497,7 +520,7 @@ export function createOverlayWindowsController(options: OverlayWindowsController
     const window = readOverlayWindow();
     if (!window || window.isDestroyed()) return false;
     const saved = readSavedBounds();
-    if (saved?.width != null || saved?.height != null) {
+    if (!fitHeight && (saved?.width != null || saved?.height != null)) {
       pendingContentHeight = null;
       return false;
     }
@@ -553,7 +576,8 @@ export function createOverlayWindowsController(options: OverlayWindowsController
       x: bounds.x,
       y: bounds.y,
       ...(displayId ? { displayId } : {}),
-      ...(saveSize ? { width: bounds.width / zoom, height: bounds.height / zoom } : {}),
+      ...(saveSize ? { width: bounds.width / zoom } : {}),
+      ...(saveSize && !fitHeight ? { height: bounds.height / zoom } : {}),
     });
   }
 

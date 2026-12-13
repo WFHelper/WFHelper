@@ -88,6 +88,8 @@ export const rewardWindowsController = createOverlayWindowsController({
   overlayWindowFile: OVERLAY_WINDOW_FILE,
   // fits a card whose set-part chips (30px icons) wrap to two rows + best bar
   windowHeight: REWARD_OVERLAY_CANVAS.height,
+  // the cards only fill the top of the canvas: the window follows the measured content
+  fitHeight: true,
   windowTitle: "WFHelper Relic Rewards",
   windowStateKey: "reward",
   onWindowBoundsChanged: rememberOverlayWindowBounds,
