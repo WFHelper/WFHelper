@@ -74,6 +74,8 @@ type RewardItem = {
 
 type SetPartProgress = {
   name: string;
+  /** Localized label for display; absent when the game language has no translation. */
+  displayName?: string;
   imageUrl: string | null;
   ownedCount: number;
   requiredCount: number;
@@ -185,8 +187,10 @@ function setProgress(
     owned += Math.min(count, needed);
     completeSets = Math.min(completeSets, Math.floor(count / needed));
     const componentEntry = itemDatabase.lookupItem(component.uniqueName);
+    const partName = component.name || componentEntry?.name || "Part";
     parts.push({
-      name: component.name || componentEntry?.name || "Part",
+      name: partName,
+      ...itemDatabase.localizedNameFields(component.uniqueName, partName),
       imageUrl: componentEntry?.imageUrl || null,
       ownedCount: count,
       requiredCount: needed,
