@@ -7,6 +7,8 @@ interface PetTraitName {
   en: string;
   de: string;
   zh: string;
+  /** Not generated yet, so Spanish falls back to the English name. */
+  es?: string;
 }
 
 interface PetColorTrait {
