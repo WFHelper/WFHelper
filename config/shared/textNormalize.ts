@@ -4,8 +4,13 @@ export function titleCase(value: string): string {
   return value.toLowerCase().replace(/(^|[\s-])\S/g, (c) => c.toUpperCase());
 }
 
+/** Folds accents and the n-tilde to their base letter ("Neuropticas" reads as "neuropticas"). */
+export function foldDiacritics(value: string): string {
+  return value.normalize("NFD").replace(/\p{M}/gu, "");
+}
+
 export function normalizeForSearch(value: unknown): string {
-  return String(value || "")
+  return foldDiacritics(String(value || ""))
     .toLowerCase()
     .replace(/\s+/g, " ")
     .trim();

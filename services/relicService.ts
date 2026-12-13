@@ -54,6 +54,8 @@ interface RelicDatabase {
 interface RelicRewardItem {
   [key: string]: unknown;
   name: string;
+  /** Game-language name; absent while the game language is English. */
+  displayName?: string;
   uniqueName: string | null;
   urlName: string | null;
   rarity: string;
@@ -110,6 +112,8 @@ export function getRelicRewardItems(): RelicRewardItem[] {
           resolved?.item || (reward.uniqueName ? lookupItem(reward.uniqueName) : null);
         seen.set(reward.name, {
           name: reward.name,
+          // Looked up now, not at database build: the game language can change after.
+          ...localizedNameFields(resolved?.uniqueName || reward.uniqueName, reward.name),
           uniqueName: resolved?.uniqueName || reward.uniqueName || null,
           urlName: reward.urlName || null,
           rarity: reward.rarity || "Common",

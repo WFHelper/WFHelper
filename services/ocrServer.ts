@@ -3,7 +3,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
+import { normalizeErrorMessage } from "../config/shared/errors";
 import { withScope } from "./logger";
+import { FALLBACK_OCR_LANGUAGE, getOcrLanguageTag } from "./ocrLanguage";
 import { resolveRuntimeResourcePath } from "./runtimeResources";
 
 const log = withScope("ocrServer");
@@ -52,6 +54,8 @@ export interface StructuredOcrResult {
 
 interface OcrHelperRequest {
   id: string;
+  /** BCP-47 tag of the OCR language pack; the helper falls back to English. */
+  lang: string;
   imagePath?: string;
   imageBase64?: string;
 }
@@ -321,6 +325,7 @@ class OcrServerWorker {
     return new Promise<StructuredOcrResult>((resolve, reject) => {
       const payload: OcrHelperRequest = {
         id: `ocr-${++this._requestSeq}`,
+        lang: getOcrLanguageTag(),
         ...(request.imagePath ? { imagePath: request.imagePath } : {}),
         ...(request.imageBase64 ? { imageBase64: request.imageBase64 } : {}),
       };
@@ -494,6 +499,31 @@ export function setNativeRecognizeForTest(recognize: NativeRecognize | null): vo
   _nativeRecognize = recognize;
 }
 
+// A missing language pack makes the addon reject; English keeps the scan alive but
+// the log must say why names stop matching, once per language.
+const _warnedMissingPack = new Set<string>();
+
+async function recognizeInGameLanguage(
+  recognize: NativeRecognize,
+  input: string,
+  signal: AbortSignal,
+): ReturnType<NativeRecognize> {
+  const lang = getOcrLanguageTag();
+  if (lang === FALLBACK_OCR_LANGUAGE) return recognize(input, null, [lang], signal);
+  try {
+    return await recognize(input, null, [lang], signal);
+  } catch (err) {
+    if (signal.aborted) throw err;
+    if (!_warnedMissingPack.has(lang)) {
+      _warnedMissingPack.add(lang);
+      log.warn(
+        `[OcrServer] OCR language "${lang}" failed (${normalizeErrorMessage(err)}); is the Windows OCR language pack installed? Falling back to English`,
+      );
+    }
+    return recognize(input, null, [FALLBACK_OCR_LANGUAGE], signal);
+  }
+}
+
 async function runNativeOcr(
   recognize: NativeRecognize,
   input: string,
@@ -504,7 +534,7 @@ async function runNativeOcr(
     throw new TypeError(`${label}: native OCR takes a path, not a buffer`);
   }
   const controller = new AbortController();
-  const started = recognize(input, null, null, controller.signal);
+  const started = recognizeInGameLanguage(recognize, input, controller.signal);
   _nativeOcrInFlight.add(started);
   const settled = started.finally(() => _nativeOcrInFlight.delete(started));
 

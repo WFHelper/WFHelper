@@ -11,6 +11,7 @@ import { getInventorySource, getInventoryStatus, getLoadedInventoryHash } from "
 import { mergeCodexInventoryScans } from "../config/shared/codexInventory";
 import { broadcastToRenderers } from "./popoutIpc";
 import * as relicService from "../services/relicService";
+import { setRelicItems } from "../services/rewardScanner";
 import * as dropData from "../services/dropData";
 import { getSpawnNodes } from "../services/spawnNodes";
 import * as autoUpdater from "../services/autoUpdater";
@@ -86,6 +87,12 @@ function register(): void {
     const locale = setGameLocale(rawLocale);
     if (!locale) return;
     log.info(`[GameLocale] locale=${locale}`);
+    // The reward scanner matches against game-language names too.
+    try {
+      setRelicItems(relicService.getRelicRewardItems());
+    } catch (err) {
+      log.error("[RewardScanner] Failed to reload relic items:", normalizeErrorMessage(err));
+    }
     ctx.mainWindow?.webContents.send(ITEM_DB_UPDATED);
   });
 

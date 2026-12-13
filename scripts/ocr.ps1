@@ -1,7 +1,7 @@
 # ocr.ps1 - Windows built-in OCR (WinRT) for relic reward detection
-# Usage: powershell -ExecutionPolicy Bypass -File ocr.ps1 "C:\path\to\image.png"
+# Usage: powershell -ExecutionPolicy Bypass -File ocr.ps1 "C:\path\to\image.png" [lang-tag]
 # Outputs: recognized text to stdout
-param([string]$ImagePath)
+param([string]$ImagePath, [string]$Lang = "en")
 
 $ErrorActionPreference = "Stop"
 
@@ -62,11 +62,16 @@ try {
     $decoder     = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
     $bitmap      = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
 
-    # Try English first - Warframe's riven stats are always in English
-    # regardless of the user's game language setting.  Using the English OCR
-    # model gives the best recognition accuracy for stat names.
-    $lang   = [Windows.Globalization.Language]::new("en")
-    $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($lang)
+    # Item names are printed in the game language, so read with that language's pack.
+    # Without the pack, fall back to English and say so instead of failing silently.
+    $engine = $null
+    try {
+        $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new($Lang))
+    } catch {}
+    if ($null -eq $engine -and $Lang -ne "en") {
+        [Console]::Error.WriteLine("OCR language pack '$Lang' is not installed; falling back to English")
+        $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new("en"))
+    }
     if ($null -eq $engine) {
         # Fallback: use system language if English pack is unavailable
         $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()

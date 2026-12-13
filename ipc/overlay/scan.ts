@@ -268,6 +268,8 @@ function enrichRewardItems(items: unknown[], inventoryData: InventoryData): unkn
     return {
       ...rest,
       ...(uniqueName ? { uniqueName } : {}),
+      // Display only: name/uniqueName stay English for prices, inventory and sets.
+      ...itemDatabase.localizedNameFields(uniqueName, String(item.name ?? "")),
       ducats,
       partOwnedCount,
       partRequiredCount,
