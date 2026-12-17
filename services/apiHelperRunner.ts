@@ -34,7 +34,7 @@ const MAX_RELEASE_METADATA_BYTES = 1024 * 1024;
 const MAX_INVENTORY_RESPONSE_BYTES = 16 * 1024 * 1024;
 const MAX_HELPER_DOWNLOAD_BYTES = 128 * 1024 * 1024;
 const HELPER_RELEASE_TAG = "1.1.1";
-const GITHUB_RELEASES_URL = `https://api.github.com/repos/Sainan/warframe-api-helper/releases/tags/${HELPER_RELEASE_TAG}`;
+const GITHUB_RELEASES_URL = `https://api.github.com/repos/hex-call/warframe-api-helper/releases/tags/${HELPER_RELEASE_TAG}`;
 
 // Accepted helper binary SHA-256s; anything else is refused. Bump on a new audited release.
 const PINNED_HELPER_SHA256: ReadonlySet<string> = new Set([
