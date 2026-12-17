@@ -433,6 +433,12 @@ function parseImageArg(argv) {
     await new Promise((r) => setTimeout(r, 9000));
     const scannerPath = path.join(ROOT, ".electron-build", "services", "rewardScanner.js");
 
+    if (!singleImage) {
+      await scanImage(resolveScreenPath(SCREENS[0], screenDir), scannerPath, "windows").catch(
+        () => {},
+      );
+    }
+
     if (singleImage) {
       for (const reader of readerFilter ? [...readerFilter] : KNOWN_READERS) {
         const result = await scanImage(singleImage, scannerPath, reader);
