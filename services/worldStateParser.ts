@@ -729,7 +729,11 @@ const CHALLENGE_DESC_PREFIXES = [
 const DIFFICULTY_SUFFIXES = ["VeryHard", "Hard", "Normal", "Easy"];
 
 /** Resolve oracle challenge paths through their language dictionary keys. */
-function resolveChallengeInfo(challengePath: string, allyName?: string): { desc?: string } | null {
+function resolveChallengeInfo(
+  challengePath: string,
+  allyName?: string,
+  resolve: (value: unknown) => string | null = resolveDictValue,
+): { desc?: string } | null {
   if (!challengePath) return null;
 
   const slug = challengePath.split("/").pop() || "";
@@ -763,7 +767,7 @@ function resolveChallengeInfo(challengePath: string, allyName?: string): { desc?
   for (const candidate of candidates) {
     for (const prefix of CHALLENGE_DESC_PREFIXES) {
       const descKey = prefix + candidate + "_Desc";
-      const desc = REGION_TRANSLATION.dict[descKey];
+      const desc = resolve(descKey);
       if (desc) {
         return {
           desc: cleanChallengeText(desc, allyName, count),
@@ -781,7 +785,7 @@ function cleanChallengeText(text: string, allyName?: string, count?: number): st
     .replace(/\|ALLY\|/g, allyName || "Ally")
     .replace(/\|OPEN_COLOR\|[^|]*\|CLOSE_COLOR\|\s*/g, "")
     .replace(/<DT_[A-Z_]+>/g, "")
-    .replace(/\n/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
   return cleaned;
 }
@@ -820,14 +824,24 @@ export function parseBountyCycleBounties(data: BountyCycleResponse): unknown[] {
       // Resolve challenge name and description
       const allyName = resolveAllyName(job.ally);
       const challengeInfo = job.challenge ? resolveChallengeInfo(job.challenge, allyName) : null;
+      const challengeDisplay = job.challenge
+        ? resolveChallengeInfo(job.challenge, allyName, localizedDictValue)
+        : null;
 
       return {
         type: missionType,
+        // `type` and `challengeDesc` stay English; the *Display fields follow the game language.
+        typeDisplay: region?.missionType
+          ? missionTypeLabel(String(region.missionType), job.node)
+          : missionType,
         enemyLevels: levels,
         tierIndex: index,
         standingStages: stages,
         minMR: 0,
         ...(challengeInfo?.desc ? { challengeDesc: challengeInfo.desc } : {}),
+        ...(challengeInfo?.desc
+          ? { challengeDescDisplay: challengeDisplay?.desc || challengeInfo.desc }
+          : {}),
       };
     });
 
@@ -1232,6 +1246,9 @@ export function parseRaw(raw: WorldStateRaw | null): Record<string, unknown> | n
         activation: deDate(baroRaw.Activation),
         expiry: deDate(baroRaw.Expiry),
         location: HUB_NODE[baroRaw.Node] || baroRaw.Node || "Unknown",
+        ...(REGION_TRANSLATION.regions[baroRaw.Node]
+          ? { locationDisplay: nodeLabel(REGION_TRANSLATION, baroRaw.Node, localizedDictValue) }
+          : {}),
         inventory: (baroRaw.Manifest || [])
           .filter((i) => !(i.ItemType || "").includes("BaroTreasureBox"))
           .map((i) => {

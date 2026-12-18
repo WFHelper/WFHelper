@@ -333,7 +333,10 @@
 
   $: bountyTimers = buildBountyTimers(bounties, nowMs, nowCoarseMs);
 
-  $: baroLocation = typeof baro?.location === "string" && baro.location ? baro.location : null;
+  $: baroLocation =
+    (typeof baro?.locationDisplay === "string" && baro.locationDisplay) ||
+    (typeof baro?.location === "string" && baro.location) ||
+    null;
 
   $: baroOwnedSet = buildBaroOwnedSet($inventoryData);
 
@@ -942,10 +945,10 @@
                                 <span
                                   class="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-text-primary"
                                 >
-                                  {titleCase(job.type)}
+                                  {titleCase(job.typeDisplay || job.type)}
                                   {#if job.challengeDesc}
                                     <span class="text-text-secondary text-[0.92em]">
-                                      - {job.challengeDesc}</span
+                                      - {job.challengeDescDisplay || job.challengeDesc}</span
                                     >
                                   {/if}
                                 </span>

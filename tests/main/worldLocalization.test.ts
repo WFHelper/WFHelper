@@ -22,6 +22,7 @@ interface Parsed {
     };
   }>;
   bounties: Array<{ jobs: Array<{ type: string }> }>;
+  voidTrader: { location: string; locationDisplay?: string } | null;
 }
 const parse = (raw: object) =>
   parser.parseRaw(raw as Parameters<typeof parser.parseRaw>[0]) as unknown as Parsed;
@@ -122,5 +123,66 @@ describe("world labels follow the game language", () => {
       ],
     });
     expect(bounties[0].jobs[0].type).toBe("Attrition Bounty");
+  });
+});
+
+describe("seed bounties follow the game language", () => {
+  const cycle = {
+    bounties: {
+      ZarimanSyndicate: [
+        {
+          node: "SolNode235",
+          challenge: "/Lotus/Types/Challenges/Zariman/ZarimanKillAsOperatorEasyChallenge",
+        },
+      ],
+      HexSyndicate: [
+        {
+          node: "SolNode858",
+          challenge: "/Lotus/Types/Challenges/Vania/VaniaDestroyBackpacksEasy",
+          ally: "/Lotus/Types/Gameplay/1999Wf/ProtoframeAllies/AmirAllyAgent",
+        },
+      ],
+    },
+  };
+  type Job = { type: string; typeDisplay?: string; challengeDesc?: string; challengeDescDisplay?: string };
+  const jobs = () =>
+    (parser.parseBountyCycleBounties(cycle) as Array<{ jobs: Job[] }>).map((b) => b.jobs[0]);
+
+  it("keeps English values and adds Spanish display fields", () => {
+    setGameLocale("es");
+    const [zariman, hex] = jobs();
+    expect(zariman.challengeDesc).toBe("Kill 10 enemies as Operator");
+    expect(zariman.challengeDescDisplay).toBe("Mata 10 enemigos siendo el operador");
+    expect(zariman.typeDisplay).toBeTruthy();
+    expect(zariman.typeDisplay).not.toBe(zariman.type);
+    expect(hex.challengeDescDisplay).toContain("Destruye 3 mochilas");
+    expect(hex.challengeDescDisplay).not.toContain("|");
+  });
+
+  it("repeats English display values when the game is in English", () => {
+    const [zariman] = jobs();
+    expect(zariman.challengeDescDisplay).toBe(zariman.challengeDesc);
+    expect(zariman.typeDisplay).toBe(zariman.type);
+  });
+
+  it("capitalises the Narmer suffix", () => {
+    setGameLocale("es");
+    const { bounties } = parse({
+      SyndicateMissions: [
+        {
+          Tag: "CetusSyndicate",
+          Expiry: future,
+          Jobs: [{ jobType: "/Lotus/Types/Gameplay/Eidolon/Jobs/Narmer/ReclamationBountyTheft" }],
+        },
+      ],
+    });
+    expect(bounties[0].jobs[0].type).toMatch(/\(Narmer\)$/);
+  });
+
+  it("localizes Baro's relay", () => {
+    setGameLocale("es");
+    const { voidTrader } = parse({ VoidTraders: [{ Node: "SaturnHUB", Manifest: [] }] });
+    expect(voidTrader?.location).toBe("Kronia Relay (Saturn)");
+    expect(voidTrader?.locationDisplay).toBe("Repetidor Kronia (Saturno)");
   });
 });

@@ -33,6 +33,7 @@ export interface VaultTrader {
   activation?: string;
   expiry?: string;
   location?: string;
+  locationDisplay?: string;
   inventory?: VaultTraderInventoryItem[];
   [key: string]: unknown;
 }
@@ -75,6 +76,9 @@ interface BountyJob {
   standingStages: number[];
   minMR?: number;
   challengeDesc?: string;
+  /** Game-language variants; fall back to `type` / `challengeDesc`. */
+  typeDisplay?: string;
+  challengeDescDisplay?: string;
 }
 
 export interface SyndicateBounty {
