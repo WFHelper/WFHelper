@@ -285,6 +285,8 @@ export function buildFissureRows(
       timeStr: timeToStrict(parseIsoDate(f.expiry), nowMs),
       tierCls: fissureTierClass(f.tier || ""),
       sourceMode: fissureSourceMode(f),
+      missionTypeLabel: f.missionTypeDisplay || f.missionType,
+      nodeLabel: f.nodeDisplay || f.node,
     }));
 }
 

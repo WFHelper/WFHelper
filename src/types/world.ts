@@ -16,6 +16,8 @@ export interface Fissure {
   isStorm?: boolean;
   missionType?: string;
   node?: string;
+  missionTypeDisplay?: string;
+  nodeDisplay?: string;
   [key: string]: unknown;
 }
 
@@ -50,7 +52,7 @@ interface DuviriCycle {
 
 interface InvasionReward {
   items: string[];
-  countedItems: { count: number; type: string }[];
+  countedItems: { count: number; type: string; typeDisplay?: string }[];
   credits: number;
 }
 

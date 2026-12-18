@@ -11,6 +11,7 @@
     buildNodeCatalog,
     buildSearchState,
     factionBadgeKey,
+    factionLabel,
     filterScheduleEntries,
     formatEntryTime,
     formatScheduleCountdown,
@@ -267,6 +268,8 @@
     return node;
   }
 
+  $: nowLabel = $tr("world.now");
+
   function buildCopyCard(chosen: ArbiScheduleEntry[]): { stage: HTMLElement; card: HTMLElement } {
     const card = cardEl("wfh-arbicard");
     card.appendChild(
@@ -284,7 +287,7 @@
         row.appendChild(
           cardEl(
             `wfh-arbicard-faction wfh-arbicard-f-${factionBadgeKey(entry.faction)}`,
-            entry.faction,
+            factionLabel(entry.faction, $tr),
           ),
         );
         card.appendChild(row);
@@ -414,7 +417,7 @@
             </span>
             <span
               class="arbisched-dot arbisched-dot-{factionBadgeKey(node.faction)}"
-              title={node.faction}
+              title={factionLabel(node.faction, $tr)}
             ></span>
             <button
               class="shrink-0 cursor-pointer border-0 bg-transparent p-0.5 {starred
@@ -582,7 +585,7 @@
                 {group.dayLabel}
               </div>
               {#each group.entries as entry (`${entry.epochMs}:${entry.nodeId}`)}
-                {@const countdown = formatScheduleCountdown(entry.epochMs, nowMs)}
+                {@const countdown = formatScheduleCountdown(entry.epochMs, nowMs, nowLabel)}
                 {@const key = scheduleEntryKey(entry)}
                 {@const belled = occurrenceSet.has(key)}
                 <div
@@ -623,17 +626,17 @@
                   >
                   <span>
                     <span class="arbisched-badge arbisched-badge-{factionBadgeKey(entry.faction)}"
-                      >{entry.faction}</span
+                      >{factionLabel(entry.faction, $tr)}</span
                     >
                   </span>
                   <span
                     class="text-right font-display text-sm tracking-[0.02em] whitespace-nowrap {countdown ===
-                    'NOW'
+                    nowLabel
                       ? 'text-success font-bold'
                       : 'text-text-primary'}">{countdown}</span
                   >
                   <span class="text-right">
-                    {#if countdown !== "NOW"}
+                    {#if countdown !== nowLabel}
                       <button
                         data-tour="arbi-bell"
                         class="cursor-pointer rounded border border-transparent bg-transparent p-1 transition-colors duration-100 {belled

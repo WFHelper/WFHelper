@@ -2775,5 +2775,18 @@
   "dialog.jsonFiles": "JSON Files",
   "dialog.selectAlecaData": "Select AlecaFrame lastData.dat",
   "dialog.alecaInventory": "AlecaFrame inventory",
-  "dialog.wfmSecurityCheck": "warframe.market security check"
+  "dialog.wfmSecurityCheck": "warframe.market security check",
+  "world.now": "NOW",
+  "world.faction.grineer": "Grineer",
+  "world.faction.corpus": "Corpus",
+  "world.faction.infested": "Infested",
+  "world.faction.corrupted": "Corrupted",
+  "world.faction.orokin": "Orokin",
+  "world.faction.sentient": "Sentient",
+  "world.faction.murmur": "Murmur",
+  "world.faction.narmer": "Narmer",
+  "worldNotify.arbiTitle": "Arbitration Alert",
+  "worldNotify.arbiBody": "{mission} on {node} vs {faction} - {timing}.",
+  "worldNotify.arbiStartsIn": "starts in ~{mins} min",
+  "worldNotify.arbiStartingNow": "starting now"
 }

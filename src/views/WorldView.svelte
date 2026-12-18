@@ -811,7 +811,7 @@
                     </span>
                     <span class="min-w-0 flex-1 text-sm">
                       <strong class="text-text-primary"
-                        >{f.missionType || $tr("common.mission")}</strong
+                        >{f.missionTypeLabel || $tr("common.mission")}</strong
                       >
                       {#if f.isHard && (f.sourceMode === "railjack" || $worldFissureMode === "all")}
                         <span
@@ -820,7 +820,7 @@
                         >
                       {/if}
                       <span class="ml-1.5 text-xs text-text-secondary opacity-75"
-                        >{f.node || $tr("common.unknown")}</span
+                        >{f.nodeLabel || $tr("common.unknown")}</span
                       >
                     </span>
                     <span

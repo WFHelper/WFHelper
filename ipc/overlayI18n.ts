@@ -141,6 +141,13 @@ export function mainMessage(key: MessageKey, fallback: string): string {
   return dictionary[key] ?? DICTIONARIES[DEFAULT_LOCALE][key] ?? fallback;
 }
 
+/** Fills `{name}` placeholders; a missing param leaves its placeholder visible. */
+export function fillMessage(template: string, params: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, name: string) =>
+    name in params ? String(params[name]) : match,
+  );
+}
+
 interface OverlayMessageBundle {
   locale: string;
   messages: Record<string, string>;

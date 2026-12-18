@@ -2727,5 +2727,18 @@
   "missions.comparedWith": "对比的是 {time} 的库存",
   "missions.column.plat": "白金",
   "missions.platValueHint": "所有获得物品的 warframe.market 价格总和",
-  "missions.ducatValueHint": "所有获得物品的杜卡德金币价值总和"
+  "missions.ducatValueHint": "所有获得物品的杜卡德金币价值总和",
+  "world.now": "现在",
+  "world.faction.grineer": "Grineer",
+  "world.faction.corpus": "Corpus",
+  "world.faction.infested": "Infested",
+  "world.faction.corrupted": "堕落者",
+  "world.faction.orokin": "Orokin",
+  "world.faction.sentient": "Sentient",
+  "world.faction.murmur": "Murmur",
+  "world.faction.narmer": "Narmer",
+  "worldNotify.arbiTitle": "仲裁提醒",
+  "worldNotify.arbiBody": "{node} 的{mission}，对阵{faction} - {timing}。",
+  "worldNotify.arbiStartsIn": "约 {mins} 分钟后开始",
+  "worldNotify.arbiStartingNow": "即将开始"
 }

@@ -12,7 +12,7 @@ import * as worldStateParser from "../services/worldStateParser";
 import { normalizeErrorMessage } from "../config/shared/errors";
 import { durationMsFromSeconds } from "../config/shared/numeric";
 import { missionTypeMatches } from "../config/shared/missionTypes";
-import { mainMessage } from "./overlayI18n";
+import { fillMessage, mainMessage } from "./overlayI18n";
 import {
   DB_GET_WORLD_STATE,
   NOTIFICATION_SOUND_PLAY,
@@ -84,13 +84,6 @@ const CYCLE_NAME_FALLBACK: Record<CycleKey, string> = {
   cambion: "Cambion Drift",
   duviri: "Duviri",
 };
-
-/** Fills `{name}` placeholders; a missing param leaves its placeholder visible. */
-function fillMessage(template: string, params: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, name: string) =>
-    name in params ? String(params[name]) : match,
-  );
-}
 
 function unknownLabel(): string {
   return mainMessage("common.unknown", "Unknown");
@@ -643,10 +636,12 @@ function maybeNotifyWorldEvents(state: unknown): void {
 
       if (matches) {
         const spLabel = isHard ? ` (${mainMessage("common.steelPath", "Steel Path")})` : "";
-        const nodeLabel = node || mainMessage("worldNotify.unknownNode", "Unknown Node");
+        const nodeLabel =
+          str(fr.nodeDisplay) || node || mainMessage("worldNotify.unknownNode", "Unknown Node");
+        const missionLabel = str(fr.missionTypeDisplay) || missionType;
         sendDesktopNotification(
           mainMessage("worldNotify.fissureAlert", "Fissure Alert"),
-          `${tier} ${missionType}${spLabel} - ${nodeLabel}`,
+          `${tier} ${missionLabel}${spLabel} - ${nodeLabel}`,
         );
       }
     }
