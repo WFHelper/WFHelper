@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Invasion } from "../../types/world.js";
   import { locale, tr } from "../../lib/i18n.js";
+  import { factionLabel } from "../../lib/world/arbiScheduleData.js";
 
   export let inv: Invasion;
 
@@ -21,7 +22,7 @@
     if (!r) return "";
     if (r.countedItems?.length > 0) {
       return r.countedItems
-        .map((ci) => (ci.count > 1 ? `${ci.count}x ${ci.type}` : ci.type))
+        .map((ci) => (ci.count > 1 ? `${ci.count}x ${ci.typeDisplay || ci.type}` : ci.typeDisplay || ci.type))
         .join(", ");
     }
     if (r.items?.length > 0) return r.items.join(", ");
@@ -49,7 +50,8 @@
       class="shrink-0 text-sm font-bold uppercase tracking-[0.05em] opacity-90"
       class:world-faction-grineer={attackerCls === "grineer"}
       class:world-faction-corpus={attackerCls === "corpus"}
-      class:world-faction-infested={attackerCls === "infested"}>{inv.attacker.faction}</span
+      class:world-faction-infested={attackerCls === "infested"}
+      >{factionLabel(inv.attacker.faction, $tr)}</span
     >
 
     <span
@@ -70,7 +72,8 @@
       class="shrink-0 text-sm font-bold uppercase tracking-[0.05em] opacity-90"
       class:world-faction-grineer={defenderCls === "grineer"}
       class:world-faction-corpus={defenderCls === "corpus"}
-      class:world-faction-infested={defenderCls === "infested"}>{inv.defender.faction}</span
+      class:world-faction-infested={defenderCls === "infested"}
+      >{factionLabel(inv.defender.faction, $tr)}</span
     >
   </div>
 

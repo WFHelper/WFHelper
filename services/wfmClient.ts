@@ -9,6 +9,7 @@ import {
 } from "./wfmScheduler";
 import { WfmApiError } from "./wfmTypes";
 import { normalizeErrorMessage } from "../config/shared/errors";
+import { mainMessage } from "../ipc/overlayI18n";
 
 const log = withScope("wfmClient");
 
@@ -156,7 +157,7 @@ function _solveChallengeInWindow(): Promise<boolean> {
         width: 480,
         height: 640,
         show: false,
-        title: "warframe.market security check",
+        title: mainMessage("dialog.wfmSecurityCheck", "warframe.market security check"),
         autoHideMenuBar: true,
         webPreferences: {
           partition: "persist:wfm-clearance",

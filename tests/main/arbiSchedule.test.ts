@@ -30,6 +30,7 @@ import {
   shutdownArbiSchedule,
 } from "../../services/arbiSchedule";
 import type { RegionTranslation } from "../../services/arbiSchedule";
+import { setOverlayLocale } from "../../ipc/overlayI18n";
 import type { ArbiScheduleEntry } from "../../config/shared/arbiScheduleTypes";
 
 const TRANSLATION: RegionTranslation = {
@@ -210,6 +211,22 @@ describe("arbiSchedule service (disk persistence + alert sweep)", () => {
       favoriteNodes: ["SolNode167"],
       minutesBefore: 10,
     });
+  });
+
+  it("words the alert in the app language", () => {
+    setOverlayLocale("es");
+    try {
+      const soon = entry(Date.now() + 2 * 60_000);
+      _setEntriesForTest([soon], Date.now());
+      setOccurrenceAlert(`${soon.epochMs}:${soon.nodeId}`, true);
+      _checkAlertsForTest();
+      expect(notify.mock.calls[0][0]).toBe("Alerta de arbitraje");
+      expect(notify.mock.calls[0][1]).toBe(
+        "Defense en Casta (Ceres) vs Grineer - empieza en ~2 min.",
+      );
+    } finally {
+      setOverlayLocale("en");
+    }
   });
 
   it("fires a due one-shot bell once and consumes it", () => {

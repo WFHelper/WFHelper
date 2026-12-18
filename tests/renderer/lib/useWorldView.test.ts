@@ -25,6 +25,41 @@ const FISSURES: Fissure[] = [
 
 const nodes = (rows: Array<{ node?: string }>) => rows.map((r) => r.node);
 
+describe("buildFissureRows display labels", () => {
+  it("prefers localized fields and keeps English keys intact", () => {
+    const [row] = buildFissureRows(
+      [
+        {
+          tier: "Lith",
+          node: "Arval (Mars)",
+          missionType: "Spy",
+          missionTypeDisplay: "Espionaje",
+          nodeDisplay: "Arval, Marte",
+          expiry: iso(20),
+        },
+      ],
+      "all",
+      NOW,
+      NOW,
+    );
+    expect(row.missionTypeLabel).toBe("Espionaje");
+    expect(row.nodeLabel).toBe("Arval, Marte");
+    expect(row.node).toBe("Arval (Mars)");
+    expect(row.missionType).toBe("Spy");
+  });
+
+  it("falls back to English when display fields are absent", () => {
+    const [row] = buildFissureRows(
+      [{ tier: "Lith", node: "X", missionType: "Spy", expiry: iso(20) }],
+      "all",
+      NOW,
+      NOW,
+    );
+    expect(row.missionTypeLabel).toBe("Spy");
+    expect(row.nodeLabel).toBe("X");
+  });
+});
+
 describe("buildFissureRows in all mode", () => {
   it("merges normal and Steel Path rows and excludes Void Storms", () => {
     const all = buildFissureRows(FISSURES, "all", NOW, NOW);

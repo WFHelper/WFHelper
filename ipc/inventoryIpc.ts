@@ -37,6 +37,7 @@ import { writeFileAtomicSync } from "../services/atomicFile";
 import { broadcastToRenderers } from "./popoutIpc";
 import chokidar from "chokidar";
 import crypto from "node:crypto";
+import { mainMessage } from "./overlayI18n";
 
 const log = withScope("inventoryIpc");
 
@@ -641,9 +642,9 @@ function register(): void {
     // just seeds it while the helper keeps refreshing.
     const source: JsonInventorySource = raw === "manual" ? "manual" : "helper";
     const openOptions: import("electron").OpenDialogOptions = {
-      title: "Select warframe-api-helper inventory JSON",
+      title: mainMessage("dialog.selectInventoryJson", "Select warframe-api-helper inventory JSON"),
       defaultPath: path.join(process.cwd(), "api-inventory-data", "inventory.json"),
-      filters: [{ name: "JSON Files", extensions: ["json"] }],
+      filters: [{ name: mainMessage("dialog.jsonFiles", "JSON Files"), extensions: ["json"] }],
       properties: ["openFile"],
     };
     const result = ctx.mainWindow
@@ -672,11 +673,11 @@ function register(): void {
       "lastData.dat",
     );
     const openOptions: import("electron").OpenDialogOptions = {
-      title: "Select AlecaFrame lastData.dat",
+      title: mainMessage("dialog.selectAlecaData", "Select AlecaFrame lastData.dat"),
       defaultPath: alecaDefaultPath,
       filters: [
-        { name: "AlecaFrame inventory", extensions: ["dat"] },
-        { name: "All Files", extensions: ["*"] },
+        { name: mainMessage("dialog.alecaInventory", "AlecaFrame inventory"), extensions: ["dat"] },
+        { name: mainMessage("common.allFiles", "All files"), extensions: ["*"] },
       ],
       properties: ["openFile"],
     };

@@ -15,6 +15,7 @@ import type {
 
 import { WORLD_STATE_CONFIG } from "../config/runtime/worldState";
 import { readPepExport } from "./bundledGameData";
+import { DEFAULT_GAME_LOCALE, getGameLocale } from "./gameLocale";
 import { toIconMirrorUrl } from "./itemDatabase";
 import {
   factionLabel,
@@ -85,6 +86,15 @@ function getMissionTypeLookup(): Record<string, { name?: string }> {
     _missionTypeLookup = loadPepExport("ExportMissionTypes") as Record<string, { name?: string }>;
   }
   return _missionTypeLookup;
+}
+
+/** Bounty job title from ExportBounties in the player's language; null in English
+ *  (the slug label stays) or when DE ships no entry for the job path. */
+function localizedBountyName(jobType: string | undefined): string | null {
+  if (!jobType || getGameLocale() === DEFAULT_GAME_LOCALE) return null;
+  const entry = (loadPepExport("ExportBounties") as Record<string, { name?: string }>)[jobType];
+  const name = localizedDictValue(entry?.name);
+  return name ? titleCase(name) : null;
 }
 
 /** Browse.wf icon overrides for items missing from public exports */
@@ -161,18 +171,21 @@ function stripDictTags(value: string): string {
 }
 
 /** Resolve a Lotus item path (e.g. /Lotus/Types/Items/...) to a display name */
-function resolveItemName(itemPath: string): string {
+function resolveItemName(
+  itemPath: string,
+  resolve: (value: unknown) => string | null = resolveDictValue,
+): string {
   const items = getItemLookup();
   const entry = items[itemPath];
   if (entry?.name) {
-    const resolved = resolveDictValue(entry.name);
+    const resolved = resolve(entry.name);
     if (resolved) return stripDictTags(resolved);
   }
   // Recipe fallback: resolve name via resultType (e.g. MummyQuestKeyBlueprint -> "Sands of Inaros Blueprint")
   if (entry?.resultType) {
     const result = items[entry.resultType];
     if (result?.name) {
-      const resolved = resolveDictValue(result.name);
+      const resolved = resolve(result.name);
       if (resolved) return `${stripDictTags(resolved)} Blueprint`;
     }
   }
@@ -280,7 +293,10 @@ function resolveDictValue(value: unknown): string | null {
   return resolveDict(REGION_TRANSLATION.dict, value);
 }
 
-function formatNodeLabel(nodeId: string): string {
+function formatNodeLabel(
+  nodeId: string,
+  resolve: (value: unknown) => string | null = resolveDictValue,
+): string {
   if (typeof nodeId !== "string" || nodeId.length === 0) {
     return "Unknown";
   }
@@ -288,8 +304,8 @@ function formatNodeLabel(nodeId: string): string {
   if (!region) {
     return nodeId;
   }
-  const nodeName = resolveDictValue(region.name) || nodeId;
-  const systemName = resolveDictValue(region.systemName) || "";
+  const nodeName = resolve(region.name) || nodeId;
+  const systemName = resolve(region.systemName) || "";
   return systemName ? nodeName + ", " + systemName : nodeName;
 }
 
@@ -314,8 +330,11 @@ function formatMissionTypeLabel(missionType: string, nodeId: string): string {
 }
 
 // Void storms omit MissionType, so resolve the node mission and normalize its dict label.
-function railjackMissionLabel(nodeId: string): string {
-  const name = resolveDictValue(REGION_TRANSLATION.regions[nodeId]?.missionName);
+function railjackMissionLabel(
+  nodeId: string,
+  resolve: (value: unknown) => string | null = resolveDictValue,
+): string {
+  const name = resolve(REGION_TRANSLATION.regions[nodeId]?.missionName);
   return name ? titleCase(name) : "Railjack";
 }
 
@@ -710,7 +729,11 @@ const CHALLENGE_DESC_PREFIXES = [
 const DIFFICULTY_SUFFIXES = ["VeryHard", "Hard", "Normal", "Easy"];
 
 /** Resolve oracle challenge paths through their language dictionary keys. */
-function resolveChallengeInfo(challengePath: string, allyName?: string): { desc?: string } | null {
+function resolveChallengeInfo(
+  challengePath: string,
+  allyName?: string,
+  resolve: (value: unknown) => string | null = resolveDictValue,
+): { desc?: string } | null {
   if (!challengePath) return null;
 
   const slug = challengePath.split("/").pop() || "";
@@ -744,7 +767,7 @@ function resolveChallengeInfo(challengePath: string, allyName?: string): { desc?
   for (const candidate of candidates) {
     for (const prefix of CHALLENGE_DESC_PREFIXES) {
       const descKey = prefix + candidate + "_Desc";
-      const desc = REGION_TRANSLATION.dict[descKey];
+      const desc = resolve(descKey);
       if (desc) {
         return {
           desc: cleanChallengeText(desc, allyName, count),
@@ -762,7 +785,7 @@ function cleanChallengeText(text: string, allyName?: string, count?: number): st
     .replace(/\|ALLY\|/g, allyName || "Ally")
     .replace(/\|OPEN_COLOR\|[^|]*\|CLOSE_COLOR\|\s*/g, "")
     .replace(/<DT_[A-Z_]+>/g, "")
-    .replace(/\n/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
   return cleaned;
 }
@@ -801,14 +824,24 @@ export function parseBountyCycleBounties(data: BountyCycleResponse): unknown[] {
       // Resolve challenge name and description
       const allyName = resolveAllyName(job.ally);
       const challengeInfo = job.challenge ? resolveChallengeInfo(job.challenge, allyName) : null;
+      const challengeDisplay = job.challenge
+        ? resolveChallengeInfo(job.challenge, allyName, localizedDictValue)
+        : null;
 
       return {
         type: missionType,
+        // `type` and `challengeDesc` stay English; the *Display fields follow the game language.
+        typeDisplay: region?.missionType
+          ? missionTypeLabel(String(region.missionType), job.node)
+          : missionType,
         enemyLevels: levels,
         tierIndex: index,
         standingStages: stages,
         minMR: 0,
         ...(challengeInfo?.desc ? { challengeDesc: challengeInfo.desc } : {}),
+        ...(challengeInfo?.desc
+          ? { challengeDescDisplay: challengeDisplay?.desc || challengeInfo.desc }
+          : {}),
       };
     });
 
@@ -1142,7 +1175,7 @@ function parseAlert(raw: AlertRaw) {
     id: raw._id?.$oid || "",
     activation: deDate(raw.Activation),
     expiry: deDate(raw.Expiry),
-    node: nodeLabel(REGION_TRANSLATION, nodeId),
+    node: nodeLabel(REGION_TRANSLATION, nodeId, localizedDictValue),
     mission: missionTypeLabel(info.missionType || "", nodeId),
     faction: factionLabel(info.faction),
     minLevel: Number(info.minEnemyLevel) || 0,
@@ -1171,7 +1204,9 @@ export function parseRaw(raw: WorldStateRaw | null): Record<string, unknown> | n
         expiry: expMs ? new Date(expMs).toISOString() : null,
         tier: VOID_TIER[mod] || "Unknown",
         missionType: formatMissionTypeLabel(missionTypeRaw, nodeId),
+        missionTypeDisplay: missionTypeLabel(missionTypeRaw, nodeId),
         node: formatNodeLabel(nodeId),
+        nodeDisplay: formatNodeLabel(nodeId, localizedDictValue),
         nodeId,
         isHard,
         expired: expMs < nowMs,
@@ -1192,7 +1227,9 @@ export function parseRaw(raw: WorldStateRaw | null): Record<string, unknown> | n
         expiry: expMs ? new Date(expMs).toISOString() : null,
         tier: VOID_TIER[baseTier] || "Unknown",
         missionType: railjackMissionLabel(nodeId),
+        missionTypeDisplay: railjackMissionLabel(nodeId, localizedDictValue),
         node: formatNodeLabel(nodeId),
+        nodeDisplay: formatNodeLabel(nodeId, localizedDictValue),
         nodeId,
         isHard,
         isStorm: true,
@@ -1209,6 +1246,9 @@ export function parseRaw(raw: WorldStateRaw | null): Record<string, unknown> | n
         activation: deDate(baroRaw.Activation),
         expiry: deDate(baroRaw.Expiry),
         location: HUB_NODE[baroRaw.Node] || baroRaw.Node || "Unknown",
+        ...(REGION_TRANSLATION.regions[baroRaw.Node]
+          ? { locationDisplay: nodeLabel(REGION_TRANSLATION, baroRaw.Node, localizedDictValue) }
+          : {}),
         inventory: (baroRaw.Manifest || [])
           .filter((i) => !(i.ItemType || "").includes("BaroTreasureBox"))
           .map((i) => {
@@ -1255,7 +1295,7 @@ export function parseRaw(raw: WorldStateRaw | null): Record<string, unknown> | n
         expiry: deDate(sortieRaw.Expiry),
         boss: bossLabel(sortieRaw.Boss),
         missions: asList(sortieRaw.Variants).map((variant) => ({
-          node: nodeLabel(REGION_TRANSLATION, variant.node || ""),
+          node: nodeLabel(REGION_TRANSLATION, variant.node || "", localizedDictValue),
           mission: missionTypeLabel(variant.missionType || "", variant.node || ""),
           modifier: sortieModifierLabel(variant.modifierType || ""),
         })),
@@ -1270,7 +1310,7 @@ export function parseRaw(raw: WorldStateRaw | null): Record<string, unknown> | n
         expiry: deDate(archonRaw.Expiry),
         boss: bossLabel(archonRaw.Boss),
         missions: asList(archonRaw.Missions).map((mission) => ({
-          node: nodeLabel(REGION_TRANSLATION, mission.node || ""),
+          node: nodeLabel(REGION_TRANSLATION, mission.node || "", localizedDictValue),
           mission: missionTypeLabel(mission.missionType || "", mission.node || ""),
         })),
       }
@@ -1331,10 +1371,12 @@ export function parseRaw(raw: WorldStateRaw | null): Record<string, unknown> | n
           // Extract a short label from the Lotus path (e.g. "/Lotus/.../AttritionBountyExt" -> "Attrition Bounty")
           const slug = (j.jobType || "").split("/").pop() || "Unknown";
           const type =
+            localizedBountyName(j.jobType) ||
             slug
               .replace(/Bounty.*/, " Bounty")
               .replace(/([a-z])([A-Z])/g, "$1 $2")
-              .trim() || "Unknown";
+              .trim() ||
+            "Unknown";
           return {
             type,
             enemyLevels: [j.minEnemyLevel || 0, j.maxEnemyLevel || 0],
@@ -1359,9 +1401,11 @@ export function parseRaw(raw: WorldStateRaw | null): Record<string, unknown> | n
         if (!reward) return { items: [], countedItems: [], credits: 0 };
         return {
           items: [] as string[],
+          // `type` stays English (stable key); `typeDisplay` follows the game language.
           countedItems: (reward.countedItems || []).map((ci) => ({
             count: ci.ItemCount || 1,
             type: resolveItemName(ci.ItemType),
+            typeDisplay: resolveItemName(ci.ItemType, localizedDictValue),
           })),
           credits: reward.credits || 0,
         };
@@ -1369,7 +1413,7 @@ export function parseRaw(raw: WorldStateRaw | null): Record<string, unknown> | n
 
       return {
         id: inv._id?.$oid || "",
-        node: formatNodeLabel(inv.Node),
+        node: formatNodeLabel(inv.Node, localizedDictValue),
         attacker: { reward: mapReward(inv.AttackerReward), faction: atkFaction },
         defender: { reward: mapReward(inv.DefenderReward), faction: defFaction },
         vsInfestation,

@@ -56,6 +56,7 @@ import { setUpLinuxCapture } from "../services/linuxStreamCapture";
 import { isObject } from "./ipcValidators";
 import { toNonEmptyString } from "../config/shared/stringValidation";
 import { parsePersonalLoadouts } from "../services/personalLoadouts";
+import { mainMessage } from "./overlayI18n";
 
 const log = withScope("systemIpc");
 let stopProfileAccountListener: (() => void) | null = null;
@@ -175,9 +176,14 @@ function register(): void {
     const p = (payload ?? {}) as { message?: unknown; okLabel?: unknown; cancelLabel?: unknown };
     const message = typeof p.message === "string" ? p.message.slice(0, 500) : "";
     if (!message) return false;
-    const okLabel = typeof p.okLabel === "string" && p.okLabel ? p.okLabel.slice(0, 60) : "OK";
+    const okLabel =
+      typeof p.okLabel === "string" && p.okLabel
+        ? p.okLabel.slice(0, 60)
+        : mainMessage("dialog.ok", "OK");
     const cancelLabel =
-      typeof p.cancelLabel === "string" && p.cancelLabel ? p.cancelLabel.slice(0, 60) : "Cancel";
+      typeof p.cancelLabel === "string" && p.cancelLabel
+        ? p.cancelLabel.slice(0, 60)
+        : mainMessage("common.cancel", "Cancel");
     const options = {
       type: "question" as const,
       buttons: [okLabel, cancelLabel],

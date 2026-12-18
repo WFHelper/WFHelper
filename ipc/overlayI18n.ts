@@ -1,5 +1,6 @@
 import de from "../src/i18n/de.json";
 import en from "../src/i18n/en.json";
+import es from "../src/i18n/es.json";
 import zh from "../src/i18n/zh.json";
 
 type MessageKey = keyof typeof en;
@@ -119,7 +120,7 @@ const OVERLAY_MESSAGE_KEYS = [
 
 // Same fallback chain as the renderer: a locale may be partial and every hole
 // is served by English.
-const DICTIONARIES: Record<string, Dictionary> = { en, de, zh };
+const DICTIONARIES: Record<string, Dictionary> = { en, de, es, zh };
 
 const DEFAULT_LOCALE = "en";
 let activeLocale = DEFAULT_LOCALE;
@@ -138,6 +139,13 @@ export function setOverlayLocale(code: unknown): string | null {
 export function mainMessage(key: MessageKey, fallback: string): string {
   const dictionary = DICTIONARIES[activeLocale] ?? DICTIONARIES[DEFAULT_LOCALE];
   return dictionary[key] ?? DICTIONARIES[DEFAULT_LOCALE][key] ?? fallback;
+}
+
+/** Fills `{name}` placeholders; a missing param leaves its placeholder visible. */
+export function fillMessage(template: string, params: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, name: string) =>
+    name in params ? String(params[name]) : match,
+  );
 }
 
 interface OverlayMessageBundle {

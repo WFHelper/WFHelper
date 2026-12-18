@@ -5,11 +5,12 @@ import { describe, expect, it } from "vitest";
 
 import { overlayMessages, setOverlayLocale } from "../../ipc/overlayI18n";
 import de from "../../src/i18n/de.json";
+import es from "../../src/i18n/es.json";
 import zh from "../../src/i18n/zh.json";
 import { en } from "../../src/i18n/en";
 
 // Shared overlay descriptors name labels used by both the editor and main.
-const REFERENCE_ROOTS = ["src", "ipc", "config/shared"].map((dir) =>
+const REFERENCE_ROOTS = ["src", "ipc", "services", "config/shared"].map((dir) =>
   path.resolve(__dirname, "../..", dir),
 );
 
@@ -35,6 +36,11 @@ const CHINESE_NAMES_IN_ENGLISH = new Set([
   "world.spBadge",
   "world.vs",
 ]);
+
+// Native notification and dialog text that only English and Spanish carry so far.
+// German and Chinese fall back to English until a translator adds them; remove
+// this prefix list as they do.
+const PENDING_DE_ZH = /^(worldNotify|dialog)\./;
 
 // Same text today, but each names a distinct UI role and must stay free to diverge.
 const ALLOWED_TWINS = new Set(["setup.step.finish", "market.orderSold", "market.orderBought"]);
@@ -62,6 +68,7 @@ const placeholders = (value: string): string[] =>
 // be an allow-list rather than a gate.
 const TRANSLATIONS: Array<[string, Record<string, string>]> = [
   ["German", de],
+  ["Spanish", es],
   ["Chinese", zh],
 ];
 
@@ -94,7 +101,11 @@ describe("i18n dictionaries", () => {
 
   it("translates every key German is expected to carry", () => {
     const untranslated = Object.keys(en).filter(
-      (key) => !(key in de) && !ENGLISH_ONLY.includes(key) && !LANGUAGE_NEUTRAL.test(key),
+      (key) =>
+        !(key in de) &&
+        !ENGLISH_ONLY.includes(key) &&
+        !LANGUAGE_NEUTRAL.test(key) &&
+        !PENDING_DE_ZH.test(key),
     );
 
     expect(untranslated).toEqual([]);
@@ -106,6 +117,7 @@ describe("i18n dictionaries", () => {
         !(key in zh) &&
         !ENGLISH_ONLY.includes(key) &&
         !LANGUAGE_NEUTRAL.test(key) &&
+        !PENDING_DE_ZH.test(key) &&
         !CHINESE_NAMES_IN_ENGLISH.has(key),
     );
 
@@ -113,7 +125,12 @@ describe("i18n dictionaries", () => {
   });
 
   it("spells ellipses as three ASCII dots", () => {
-    const unicode = [...Object.entries(en), ...Object.entries(de), ...Object.entries(zh)]
+    const unicode = [
+      ...Object.entries(en),
+      ...Object.entries(de),
+      ...Object.entries(es),
+      ...Object.entries(zh),
+    ]
       .filter(([, value]) => value.includes("…"))
       .map(([key]) => key);
 
@@ -191,7 +208,7 @@ function overlayKeysReferenced(): Set<string> {
 }
 
 describe("overlay messages", () => {
-  const locales = ["en", "de", "zh"];
+  const locales = ["en", "de", "es", "zh"];
 
   it("names only keys English defines", () => {
     setOverlayLocale("en");

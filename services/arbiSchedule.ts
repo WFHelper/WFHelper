@@ -1,10 +1,14 @@
 import fs from "node:fs";
+import { fillMessage, mainMessage } from "../ipc/overlayI18n";
 import { withScope } from "./logger";
 import { userDataPath } from "./userDataPath";
 import { writeFileAtomicSync } from "./atomicFile";
+import { getGameLocale } from "./gameLocale";
 import {
+  factionDisplay,
   factionLabel,
   loadRegionTranslation,
+  localizedDictValue,
   missionLabel,
   nodeLabel,
   type RegionTranslation,
@@ -87,8 +91,8 @@ export function buildScheduleEntries(
     return {
       epochMs: row.epoch * 1000,
       nodeId: row.nodeId,
-      node: nodeLabel(translation, row.nodeId),
-      mission: missionLabel(translation, region),
+      node: nodeLabel(translation, row.nodeId, localizedDictValue),
+      mission: missionLabel(translation, region, localizedDictValue),
       faction: factionLabel(region?.faction),
     };
   });
@@ -143,6 +147,9 @@ interface ArbiScheduleDeps {
 
 let _deps: ArbiScheduleDeps | null = null;
 let _entries: ArbiScheduleEntry[] = [];
+// Rows and locale the entries were built for, so a language change relabels them.
+let _rows: ArbiScheduleRow[] | null = null;
+let _entriesLocale = getGameLocale();
 let _fetchedAt: number | null = null;
 let _store: AlertStore = {
   schemaVersion: STORE_SCHEMA_VERSION,
@@ -164,6 +171,16 @@ function _storePath(): string {
   return userDataPath("arbi-sched-alerts.json");
 }
 
+function _setRows(rows: ArbiScheduleRow[]): void {
+  _rows = rows;
+  _entriesLocale = getGameLocale();
+  _entries = buildScheduleEntries(rows, loadRegionTranslation());
+}
+
+function _relabelOnLocaleChange(): void {
+  if (_rows && _entriesLocale !== getGameLocale()) _setRows(_rows);
+}
+
 function _loadCache(): void {
   try {
     if (!fs.existsSync(_cachePath())) return;
@@ -172,7 +189,7 @@ function _loadCache(): void {
       raw?: unknown;
     };
     if (typeof raw.raw !== "string" || !Number.isFinite(Number(raw.fetchedAt))) return;
-    _entries = buildScheduleEntries(parseArbysText(raw.raw), loadRegionTranslation());
+    _setRows(parseArbysText(raw.raw));
     _fetchedAt = Number(raw.fetchedAt);
     log.info(`loaded ${_entries.length} cached schedule entries`);
   } catch (err) {
@@ -246,7 +263,7 @@ async function _fetchSchedule(): Promise<void> {
       const text = await resp.text();
       const rows = parseArbysText(text);
       if (!rows.length) throw new Error("no valid arbitration entries");
-      _entries = buildScheduleEntries(rows, loadRegionTranslation());
+      _setRows(rows);
       _fetchedAt = Date.now();
       _saveCache(text);
       log.info(`fetched ${_entries.length} schedule entries`);
@@ -271,6 +288,7 @@ function getAlerts(): ArbiScheduleAlerts {
 export async function getSchedulePayload(): Promise<ArbiSchedulePayload> {
   const stale = _fetchedAt === null || Date.now() - _fetchedAt > STALE_AFTER_MS;
   if (stale) await _fetchSchedule();
+  _relabelOnLocaleChange();
   return {
     entries: filterScheduleWindow(_entries, Date.now()),
     fetchedAt: _fetchedAt,
@@ -306,6 +324,7 @@ export function setLeadMinutes(minutes: number): ArbiScheduleAlerts | null {
 }
 
 function _checkAlerts(): void {
+  _relabelOnLocaleChange();
   if (!_deps || _entries.length === 0) return;
   const nowMs = Date.now();
   _pruneStore(nowMs);
@@ -325,10 +344,23 @@ function _checkAlerts(): void {
     };
 
     const minutesLeft = Math.max(0, Math.round((entry.epochMs - nowMs) / 60_000));
-    const timing = minutesLeft > 0 ? `starts in ~${minutesLeft} min` : "starting now";
+    const timing =
+      minutesLeft > 0
+        ? fillMessage(mainMessage("worldNotify.arbiStartsIn", "starts in ~{mins} min"), {
+            mins: minutesLeft,
+          })
+        : mainMessage("worldNotify.arbiStartingNow", "starting now");
     _deps.notify(
-      "Arbitration Alert",
-      `${entry.mission} on ${entry.node} vs ${entry.faction} - ${timing}.`,
+      mainMessage("worldNotify.arbiTitle", "Arbitration Alert"),
+      fillMessage(
+        mainMessage("worldNotify.arbiBody", "{mission} on {node} vs {faction} - {timing}."),
+        {
+          mission: entry.mission,
+          node: entry.node,
+          faction: factionDisplay(entry.faction),
+          timing,
+        },
+      ),
     );
   }
   _saveStore();
@@ -375,6 +407,7 @@ export function shutdownArbiSchedule(): void {
 export function _resetArbiScheduleForTest(): void {
   shutdownArbiSchedule();
   _entries = [];
+  _rows = null;
   _fetchedAt = null;
   _fetchInFlight = null;
   _store = {
@@ -394,5 +427,6 @@ export function _checkAlertsForTest(): void {
 /** Test-only: inject schedule entries without a network fetch. */
 export function _setEntriesForTest(entries: ArbiScheduleEntry[], fetchedAt: number): void {
   _entries = entries;
+  _rows = null;
   _fetchedAt = fetchedAt;
 }

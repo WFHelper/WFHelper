@@ -1,4 +1,5 @@
 import type { ArbiScheduleEntry } from "../../types/ipc.js";
+import type { MessageKey, Translator } from "../i18n.js";
 
 interface ArbiNodeItem {
   id: string;
@@ -147,9 +148,9 @@ export function formatEntryTime(epochMs: number, localeCode: string): string {
 }
 
 /** "NOW" while active (arbitrations last an hour), else d/h/m/s countdown. */
-export function formatScheduleCountdown(epochMs: number, nowMs: number): string {
+export function formatScheduleCountdown(epochMs: number, nowMs: number, nowLabel = "NOW"): string {
   const diff = epochMs - nowMs;
-  if (!Number.isFinite(diff) || diff <= 0) return "NOW";
+  if (!Number.isFinite(diff) || diff <= 0) return nowLabel;
 
   const d = Math.floor(diff / 86_400_000);
   const h = Math.floor((diff % 86_400_000) / 3_600_000);
@@ -177,6 +178,23 @@ export function factionBadgeKey(
   if (low.includes("infest")) return "infested";
   if (low.includes("corrupt") || low.includes("orokin")) return "corrupted";
   return "other";
+}
+
+const FACTION_LABEL_KEYS: Record<string, MessageKey> = {
+  grineer: "world.faction.grineer",
+  corpus: "world.faction.corpus",
+  infested: "world.faction.infested",
+  corrupted: "world.faction.corrupted",
+  orokin: "world.faction.orokin",
+  sentient: "world.faction.sentient",
+  murmur: "world.faction.murmur",
+  narmer: "world.faction.narmer",
+};
+
+/** Display-only translation of an English faction name; unknown values pass through. */
+export function factionLabel(faction: string, t: Translator): string {
+  const key = FACTION_LABEL_KEYS[faction.trim().toLowerCase()];
+  return key ? t(key) : faction;
 }
 
 const SELECTED_KEY = "arbi-sched-selected";

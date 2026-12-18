@@ -43,6 +43,7 @@ import {
 } from "../../config/runtime/overlaySettings";
 import { DB_GET_WORLD_STATE, NOTIFICATION_SOUND_PLAY } from "../../config/shared/ipcChannels";
 import ctx from "../../ipc/context";
+import { setOverlayLocale } from "../../ipc/overlayI18n";
 import * as worldStateIpc from "../../ipc/worldStateIpc";
 import * as worldStateParser from "../../services/worldStateParser";
 
@@ -306,6 +307,17 @@ describe("world state desktop notifications", () => {
     expect(channels.webhookSends).toEqual([]);
   });
 
+  it("words the cycle toast in the active locale", async () => {
+    setOverlayLocale("es");
+    try {
+      const sent = await fireEarthCycleChange({ worldNotificationsEnabled: true });
+
+      expect(sent).toEqual([{ title: "Ciclo de Tierra", body: "Ha empezado la noche." }]);
+    } finally {
+      setOverlayLocale("en");
+    }
+  });
+
   it("shares an in-flight refresh between callers", async () => {
     let resolveFetch!: (value: Record<string, unknown>) => void;
     const pendingFetch = new Promise<Record<string, unknown>>((resolve) => {
@@ -347,7 +359,7 @@ describe("world state desktop notifications", () => {
 
     registerWorldStateHandler();
     await vi.advanceTimersByTimeAsync(75_000);
-    expect(sent).toEqual([{ title: "Vallis Cycle", body: "Warm in ~3 mins." }]);
+    expect(sent).toEqual([{ title: "Orb Vallis Cycle", body: "Warm in ~3 mins." }]);
     await vi.advanceTimersByTimeAsync(165_000);
     expect(sent).toHaveLength(2);
     expect(sent[1]).toEqual({ title: "Orb Vallis Cycle", body: "Warm cycle has begun." });

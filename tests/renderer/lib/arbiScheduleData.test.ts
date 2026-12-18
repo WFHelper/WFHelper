@@ -4,6 +4,7 @@ import {
   buildNodeCatalog,
   buildSearchState,
   factionBadgeKey,
+  factionLabel,
   filterScheduleEntries,
   formatEntryTime,
   formatScheduleCountdown,
@@ -148,5 +149,17 @@ describe("formatEntryTime", () => {
     // A German clock has no AM/PM half, so this holds in any timezone.
     expect(formatEntryTime(noon, "en-US")).toMatch(/AM|PM/);
     expect(formatEntryTime(noon, "de-DE")).not.toMatch(/AM|PM/);
+  });
+});
+
+describe("factionLabel and NOW label", () => {
+  const t = ((key: string) => `T:${key}`) as never;
+  it("translates known factions case-insensitively, passes unknown through", () => {
+    expect(factionLabel("Corrupted", t)).toBe("T:world.faction.corrupted");
+    expect(factionLabel("GRINEER", t)).toBe("T:world.faction.grineer");
+    expect(factionLabel("Mystery", t)).toBe("Mystery");
+  });
+  it("uses the supplied NOW label", () => {
+    expect(formatScheduleCountdown(0, 10, "AHORA")).toBe("AHORA");
   });
 });

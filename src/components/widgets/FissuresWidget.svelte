@@ -61,7 +61,7 @@
           class:world-badge-omnia={fissure.tierCls === "omnia"}>{fissure.tier}</span
         >
         <span class="min-w-0 flex-1 truncate text-text-secondary">
-          {fissure.missionType} &middot; {fissure.node}
+          {fissure.missionTypeLabel} &middot; {fissure.nodeLabel}
         </span>
         <span class="shrink-0 font-display tabular-nums text-text-primary">{fissure.timeStr}</span>
       </li>

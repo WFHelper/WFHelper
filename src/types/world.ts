@@ -16,6 +16,8 @@ export interface Fissure {
   isStorm?: boolean;
   missionType?: string;
   node?: string;
+  missionTypeDisplay?: string;
+  nodeDisplay?: string;
   [key: string]: unknown;
 }
 
@@ -31,6 +33,7 @@ export interface VaultTrader {
   activation?: string;
   expiry?: string;
   location?: string;
+  locationDisplay?: string;
   inventory?: VaultTraderInventoryItem[];
   [key: string]: unknown;
 }
@@ -50,7 +53,7 @@ interface DuviriCycle {
 
 interface InvasionReward {
   items: string[];
-  countedItems: { count: number; type: string }[];
+  countedItems: { count: number; type: string; typeDisplay?: string }[];
   credits: number;
 }
 
@@ -73,6 +76,9 @@ interface BountyJob {
   standingStages: number[];
   minMR?: number;
   challengeDesc?: string;
+  /** Game-language variants; fall back to `type` / `challengeDesc`. */
+  typeDisplay?: string;
+  challengeDescDisplay?: string;
 }
 
 export interface SyndicateBounty {

@@ -3,6 +3,7 @@
   import { formatNumber } from "../lib/format.js";
   import { locale, tr, type MessageKey } from "../lib/i18n.js";
   import { send } from "../lib/ipc.js";
+  import { syndicateName, syndicateRankTitle } from "../lib/syndicates/names.js";
   import { buildWikiUrl } from "../lib/wikiUrl.js";
   import { buildParsedItemFromDb } from "../lib/parsedItemFromDb.js";
   import {
@@ -45,6 +46,8 @@
   }
 
   const NAME_BY_TAG = new Map(SYNDICATE_RANKS.map((meta) => [meta.tag, meta.name]));
+  // Tags, goals and conflicts stay English; only what is drawn is translated.
+  const nameOf = (tag: string): string => syndicateName($locale, tag, NAME_BY_TAG.get(tag) ?? tag);
 
   const inv = $derived($inventoryData);
   const db = $derived($itemDb);
@@ -138,11 +141,18 @@
                 <article data-syndicate-card={card.meta.tag}>
                   <ThemedPanel className="flex flex-col gap-2 p-3">
                     <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                      <span class="text-sm font-semibold text-text-primary">{card.meta.name}</span>
+                      <span class="text-sm font-semibold text-text-primary"
+                        >{nameOf(card.meta.tag)}</span
+                      >
                       <span class="text-xs text-text-muted">
                         {#if card.status.title}
                           {$tr("browse.rankValue", { value: String(card.status.level) })} ·
-                          {card.status.title}
+                          {syndicateRankTitle(
+                            $locale,
+                            card.meta.tag,
+                            card.status.level,
+                            card.status.title,
+                          )}
                         {:else}
                           {$tr("syndicates.unranked")}
                         {/if}
@@ -207,7 +217,15 @@
                           <span class="font-semibold text-text-secondary">
                             {$tr("syndicates.stepTitle", {
                               level: String(step.level),
-                              title: step.level === 0 ? $tr("syndicates.neutralRank") : step.title,
+                              title:
+                                step.level === 0
+                                  ? $tr("syndicates.neutralRank")
+                                  : syndicateRankTitle(
+                                      $locale,
+                                      card.meta.tag,
+                                      step.level,
+                                      step.title,
+                                    ),
                             })}
                           </span>
                           <span class="text-text-muted">
@@ -279,8 +297,8 @@
             {#each conflicts as conflict (conflict.a + conflict.b)}
               <p class="m-0 text-xs text-warning" data-syndicate-conflict>
                 {$tr("syndicates.alignmentWarning", {
-                  a: NAME_BY_TAG.get(conflict.a) ?? conflict.a,
-                  b: NAME_BY_TAG.get(conflict.b) ?? conflict.b,
+                  a: nameOf(conflict.a),
+                  b: nameOf(conflict.b),
                 })}
               </p>
             {/each}
@@ -331,7 +349,7 @@
               {#each totals.standing as pool (pool.bin)}
                 <div class="flex items-baseline gap-2 text-xs" data-syndicate-pool={pool.bin}>
                   <span class="flex-1 truncate text-text-secondary">
-                    {pool.tags.map((tag) => NAME_BY_TAG.get(tag) ?? tag).join(", ")}
+                    {pool.tags.map(nameOf).join(", ")}
                   </span>
                   <span class="text-text-muted">{formatNumber(pool.needed, $locale)}</span>
                   <span class="whitespace-nowrap text-text-muted">

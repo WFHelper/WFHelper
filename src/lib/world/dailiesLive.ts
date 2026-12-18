@@ -207,7 +207,7 @@ export function trackerLive(
       const baro = wd.voidTrader;
       if (!baro) return {};
       const here = activeWindow(baro.activation, baro.expiry, nowMs);
-      const location = baro.location ?? "";
+      const location = baro.locationDisplay ?? baro.location ?? "";
       const where = location
         ? t(here ? "dailies.baroHere" : "dailies.baroAway", { location })
         : undefined;

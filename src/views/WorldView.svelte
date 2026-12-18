@@ -146,7 +146,8 @@
   import WorldWeekOverview from "../components/world/WorldWeekOverview.svelte";
   import NightwaveShop from "../components/world/NightwaveShop.svelte";
   import VendorRotations from "../components/world/VendorRotations.svelte";
-  import { tr, type Translator } from "../lib/i18n.js";
+  import { locale, tr, type Translator } from "../lib/i18n.js";
+  import { syndicateName } from "../lib/syndicates/names.js";
   import InvasionItem from "../components/world/InvasionItem.svelte";
   import BaroInventoryCard from "../components/world/BaroInventoryCard.svelte";
   import BaroPlanner from "../components/world/BaroPlanner.svelte";
@@ -332,7 +333,10 @@
 
   $: bountyTimers = buildBountyTimers(bounties, nowMs, nowCoarseMs);
 
-  $: baroLocation = typeof baro?.location === "string" && baro.location ? baro.location : null;
+  $: baroLocation =
+    (typeof baro?.locationDisplay === "string" && baro.locationDisplay) ||
+    (typeof baro?.location === "string" && baro.location) ||
+    null;
 
   $: baroOwnedSet = buildBaroOwnedSet($inventoryData);
 
@@ -810,7 +814,7 @@
                     </span>
                     <span class="min-w-0 flex-1 text-sm">
                       <strong class="text-text-primary"
-                        >{f.missionType || $tr("common.mission")}</strong
+                        >{f.missionTypeLabel || $tr("common.mission")}</strong
                       >
                       {#if f.isHard && (f.sourceMode === "railjack" || $worldFissureMode === "all")}
                         <span
@@ -819,7 +823,7 @@
                         >
                       {/if}
                       <span class="ml-1.5 text-xs text-text-secondary opacity-75"
-                        >{f.node || $tr("common.unknown")}</span
+                        >{f.nodeLabel || $tr("common.unknown")}</span
                       >
                     </span>
                     <span
@@ -914,7 +918,11 @@
                         >
                           <WorldToggleIcon collapsed={collapsed[`bounty-${group.syndicateKey}`]} />
                           <span class="text-lg font-semibold text-text-primary"
-                            >{group.syndicate}</span
+                            >{syndicateName(
+                              $locale,
+                              group.syndicateKey || group.syndicate,
+                              group.syndicate,
+                            )}</span
                           >
                           {#if bountyTimers[group.syndicateKey]?.timeStr}
                             <span
@@ -937,10 +945,10 @@
                                 <span
                                   class="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-text-primary"
                                 >
-                                  {titleCase(job.type)}
+                                  {titleCase(job.typeDisplay || job.type)}
                                   {#if job.challengeDesc}
                                     <span class="text-text-secondary text-[0.92em]">
-                                      - {job.challengeDesc}</span
+                                      - {job.challengeDescDisplay || job.challengeDesc}</span
                                     >
                                   {/if}
                                 </span>
@@ -990,7 +998,7 @@
                                                     rewardUniqueName &&
                                                     openItemDetail(rewardUniqueName, [
                                                       {
-                                                        location: `${group.syndicate} ${$tr("world.bountyLabel")} (${job.enemyLevels[0]}\u2013${job.enemyLevels[1]}) \u2014 ${sr.label}`,
+                                                        location: `${syndicateName($locale, group.syndicateKey || group.syndicate, group.syndicate)} ${$tr("world.bountyLabel")} (${job.enemyLevels[0]}\u2013${job.enemyLevels[1]}) \u2014 ${sr.label}`,
                                                         rarity: item.rarity,
                                                         chance: item.chance / 100,
                                                       },

@@ -15,4 +15,8 @@ describe("titleCase", () => {
     expect(titleCase("zariman ten-zero")).toBe("Zariman Ten-Zero");
     expect(titleCase("KAHL'S GARRISON")).toBe("Kahl's Garrison");
   });
+
+  it("capitalises after an opening parenthesis", () => {
+    expect(titleCase("RECAUDACIÓN (NARMER)")).toBe("Recaudación (Narmer)");
+  });
 });
