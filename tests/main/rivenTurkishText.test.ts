@@ -71,6 +71,27 @@ describe("Turkish riven card text", () => {
     ]);
   });
 
+  it("survives the slips the live OCR made on a Turkish riven card", () => {
+    // Real lines from the game3090 log: PaddleOCR drops diacritics and reads
+    // the dotless i as l, and "Grineer'a" came back as "Glneer'a".
+    expect(translateTurkishRivenText("%+112,9 Coklu Atis")).toBe("+112,9% Multishot");
+    expect(translateTurkishRivenText("%+55,1 Sarjor Kapasitesi")).toBe("+55,1% Magazine Capacity");
+    expect(translateTurkishRivenText("Glneer'a x1,53 Hasar")).toBe("Damage to Grineer x1,53");
+    expect(translateTurkishRivenText("0+111,4% statu sansl")).toBe("0+111,4% Status Chance");
+    expect(translateTurkishRivenText("a Corpus'a x1,42 Hasar\nverir")).toBe(
+      "a Damage to Corpus x1,42\nverir",
+    );
+
+    setGameLocale("tr");
+    expect(summary("%+112,9 Coklu Atis\n%+111,4 Statu Sansi")).toEqual([
+      "+112.9 Multishot",
+      "+111.4 Status Chance",
+    ]);
+    expect(summary("0+111,4% statu sansl")).toEqual(["+111.4 Status Chance"]);
+    expect(summary("Glneer'a x1,53 Hasar")).toEqual(["+1.53 Damage to Grineer x"]);
+    expect(summary("a Corpus'a x1,42 Hasar\nverir")).toEqual(["+1.42 Damage to Corpus x"]);
+  });
+
   it("leaves English text alone", () => {
     setGameLocale("en");
     expect(summary("+48.3% Critical Chance")).toEqual(["+48.3 Critical Chance"]);
