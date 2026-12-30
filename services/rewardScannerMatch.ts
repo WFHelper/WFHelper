@@ -60,7 +60,11 @@ export function expandLocalizedAliases(items: SortedItem[]): SortedItem[] {
     pool.push(item);
     const localized = typeof item.displayName === "string" ? item.displayName.trim() : "";
     if (localized && localized !== item.name) {
-      pool.push({ ...item, name: localized, canonicalName: item.name });
+      // DE drops the count from localized names ("2X Forma Blueprint" -> "Forma Kalıp").
+      // Put it back so the doubled reward cannot collide with the plain one.
+      const count = item.name.slice(0, item.name.length - stripQuantityPrefix(item.name).length);
+      const name = count && !hasQuantityPrefix(localized) ? `${count}${localized}` : localized;
+      pool.push({ ...item, name, canonicalName: item.name });
     }
   }
   return pool;

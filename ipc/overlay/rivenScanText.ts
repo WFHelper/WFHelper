@@ -1,4 +1,6 @@
 import { levenshteinDistance } from "../../services/rewardScannerUtils";
+import { translateTurkishRivenText } from "../../config/shared/turkishRivenText";
+import { getGameLocale } from "../../services/gameLocale";
 
 const RIVEN_STAT_ALIAS_REPLACEMENTS: ReadonlyArray<[RegExp, string]> = Object.freeze([
   [/Dannage/gi, "Damage"],
@@ -327,7 +329,10 @@ function hasTitleAboveStats(cleaned: string): boolean {
 export function parseRivenStats(text: string, diagnostics?: RivenParseDiagnostics): RivenStat[] {
   if (!text) return [];
 
-  const cleaned = preprocessOcrText(text);
+  // Turkish cards print Turkish stat names and a leading percent; rewrite them
+  // to the English vocabulary the rest of this parser and grading speak.
+  const source = getGameLocale() === "tr" ? translateTurkishRivenText(text) : text;
+  const cleaned = preprocessOcrText(source);
   if (diagnostics) diagnostics.titleSeen = hasTitleAboveStats(cleaned);
   const lineDropped: string[] = [];
   const lineResults = parseStatsFromLines(cleaned, lineDropped);

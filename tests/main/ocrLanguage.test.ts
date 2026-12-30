@@ -29,6 +29,7 @@ describe("ocrLanguageTag", () => {
     expect(tags.ocrLanguageTag("zh")).toBe("zh-Hans-CN");
     expect(tags.ocrLanguageTag("tc")).toBe("zh-Hant-TW");
     expect(tags.ocrLanguageTag("pt")).toBe("pt-BR");
+    expect(tags.ocrLanguageTag("tr")).toBe("tr");
   });
 
   it("falls back to English for an unknown locale", async () => {
