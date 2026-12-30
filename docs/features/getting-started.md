@@ -50,7 +50,7 @@ The wizard shows previews of the relic reward, relic planner, riven, and arbitra
 
 To check a reward scan:
 
-1. Set **Warframe's UI language to English**. WFHelper's display language is a separate setting.
+1. Set **Settings > Item names** to the language Warframe's interface is in. WFHelper's display language is a separate setting.
 2. Leave WFHelper running, enter a Void Fissure mission, and open a relic.
 3. When the reward choices appear, wait for the reward overlay to show their prices.
 4. If it does not appear, check the overlay settings and the **Relic trigger hotkey** in **Settings > Overlays**. On Linux, also check the screen-share permission described below.
@@ -92,7 +92,7 @@ Mod+I { spawn "/path/to/WFHelper.AppImage" "--toggle-overlay-interaction"; }
 - **Login token not found:** restart Warframe and try again. If the error comes back, include the exact message when you ask for help.
 - **JSON rejected:** pick an inventory export, not a stats or trade-history export.
 - **Items or quantities look old:** check which source is selected and remember the ten-minute wait between helper refreshes. An imported file only changes when you import a newer export.
-- **Overlay cannot read a reward:** make sure the game's interface is in English, check screen-share permission on Linux, and follow any scan hint the app shows. If the app saved scan-debug files, **Settings > General > Open scan-debug folder** opens them.
+- **Overlay cannot read a reward:** make sure **Settings > Item names** matches the game's interface language and that Windows has that language's OCR pack, check screen-share permission on Linux, and follow any scan hint the app shows. If the app saved scan-debug files, **Settings > General > Open scan-debug folder** opens them.
 - **Overlay fields overlap or look too small:** open [Customize overlay contents](#customize-overlay-contents), check the **Mixed rewards** preview, and reset the field or the whole layout.
 
 Report problems that do not go away through [GitHub Issues](https://github.com/WFHelper/wfhelper/issues) or [Discord](https://discord.gg/7Gm3UvUSww). Include your app version, operating system, inventory source, and the exact error. Check logs and screenshots for personal information before you share them.

@@ -14,6 +14,7 @@ import { tagToWfmUrlName } from "../config/shared/wfmRivenVocabulary";
 import { createJsonCache } from "./jsonCache";
 import { withScope } from "./logger";
 import { getRivenFamilySlug } from "./rivenData";
+import { localizedStatLabel } from "./rivenStatLabels";
 
 const log = withScope("rivenBestAttributes");
 
@@ -45,8 +46,11 @@ function setGoodRolls(data: GoodRollMap, updatedAt: string | null): void {
 }
 
 interface BestAttributes {
+  /** English stat names: the overlay and the views match scanned stats on them. */
   positives: string[];
   negatives: string[];
+  /** English name -> game-language label; absent while English is shown. */
+  labels?: Record<string, string>;
 }
 
 export type { GoodRollData };
@@ -202,7 +206,7 @@ function toAttribute(tag: string, isMelee: boolean): RivenGoodRollAttribute {
   return {
     tag,
     wfmUrlName: tagToWfmUrlName(tag),
-    displayName: statTagToDisplayName(tag, isMelee),
+    displayName: localizedStatLabel(tag, isMelee) ?? statTagToDisplayName(tag, isMelee),
   };
 }
 
@@ -224,21 +228,28 @@ export function getBestAttributes(weaponName: string, isMelee = false): BestAttr
   if (!data) return null;
 
   const seen = new Set<string>();
+  const labels: Record<string, string> = {};
+  const nameOf = (tag: string): string => {
+    const english = statTagToDisplayName(tag, isMelee);
+    const local = localizedStatLabel(tag, isMelee);
+    if (local) labels[english] = local;
+    return english;
+  };
   const positives: string[] = [];
   for (const roll of data.goodAttrs) {
     for (const tag of roll.mandatory) {
       if (seen.has(tag)) continue;
       seen.add(tag);
-      positives.push(statTagToDisplayName(tag, isMelee));
+      positives.push(nameOf(tag));
     }
   }
   for (const roll of data.goodAttrs) {
     for (const tag of roll.optional) {
       if (seen.has(tag)) continue;
       seen.add(tag);
-      positives.push(statTagToDisplayName(tag, isMelee));
+      positives.push(nameOf(tag));
     }
   }
-  const negatives = data.acceptedBadAttrs.map((tag) => statTagToDisplayName(tag, isMelee));
-  return { positives, negatives };
+  const negatives = data.acceptedBadAttrs.map(nameOf);
+  return { positives, negatives, ...(Object.keys(labels).length > 0 ? { labels } : {}) };
 }

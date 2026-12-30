@@ -81,7 +81,7 @@
     },
     {
       label: $tr("settings.creditInventorySnapshots"),
-      url: "https://github.com/Sainan/warframe-api-helper",
+      url: "https://github.com/hex-call/warframe-api-helper",
       text: "warframe-api-helper",
     },
     {

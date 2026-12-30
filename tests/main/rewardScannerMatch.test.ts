@@ -440,3 +440,15 @@ describe("era ambiguity counts the forms the detector accepts", () => {
     expect(detectRelicEraFromTileLabelText("Axi A12 Relic").era).toBe("axi");
   });
 });
+
+describe("diacritic folding", () => {
+  it("matches an accented read against an unaccented name and back", () => {
+    const pool = [{ name: "Neuropticas Prime" }, { name: "Cañon Prime" }];
+    const accented = rankRewardCandidatesDetailed("Neurópticas Prime", pool, 1)[0];
+    expect(accented.item?.name).toBe("Neuropticas Prime");
+    expect(accented.mode).toBe("exact");
+    const plain = rankRewardCandidatesDetailed("Canon Prime", pool, 1)[0];
+    expect(plain.item?.name).toBe("Cañon Prime");
+    expect(plain.mode).toBe("exact");
+  });
+});

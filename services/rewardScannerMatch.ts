@@ -50,6 +50,33 @@ export interface SortedItem {
   [key: string]: unknown;
 }
 
+/**
+ * Adds the game-language name of each item as an extra pool entry. The alias
+ * carries `canonicalName`, so toCanonicalItem hands back the English item.
+ */
+export function expandLocalizedAliases(items: SortedItem[]): SortedItem[] {
+  const pool: SortedItem[] = [];
+  for (const item of items) {
+    pool.push(item);
+    const localized = typeof item.displayName === "string" ? item.displayName.trim() : "";
+    if (localized && localized !== item.name) {
+      // DE drops the count from localized names ("2X Forma Blueprint" -> "Forma Kalıp").
+      // Put it back so the doubled reward cannot collide with the plain one.
+      const count = item.name.slice(0, item.name.length - stripQuantityPrefix(item.name).length);
+      const name = count && !hasQuantityPrefix(localized) ? `${count}${localized}` : localized;
+      pool.push({ ...item, name, canonicalName: item.name });
+    }
+  }
+  return pool;
+}
+
+/** Undoes expandLocalizedAliases: a localized alias becomes its English item again. */
+export function toCanonicalItem<T extends SortedItem>(item: T): T {
+  const { canonicalName, ...rest } = item;
+  if (typeof canonicalName !== "string") return item;
+  return { ...rest, name: canonicalName } as unknown as T;
+}
+
 interface MatchEntry {
   item: SortedItem;
   pos: number;
@@ -223,7 +250,11 @@ function similarityScore(a: string, b: string): number {
 }
 
 function normalizeRewardWord(word: string): string {
-  const normalized = normalizeForSearch(word).replace(/[^a-z0-9]/g, "");
+  // Fold accents rather than drop them: "Châssis" must still meet an OCR "Chassis".
+  const normalized = normalizeForSearch(word)
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]/g, "");
   if (!normalized) return "";
   return REWARD_TOKEN_ALIASES[normalized] || normalized;
 }

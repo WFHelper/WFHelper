@@ -4,8 +4,15 @@ export function titleCase(value: string): string {
   return value.toLowerCase().replace(/(^|[\s-])\S/g, (c) => c.toUpperCase());
 }
 
+/** Folds accents and the n-tilde to their base letter ("Neuropticas" reads as "neuropticas").
+ *  The Turkish dotted/dotless i (İ, I, ı) folds to plain i too: NFD leaves ı alone, and
+ *  filtering it out would turn "Bıçak" into "bcak". */
+export function foldDiacritics(value: string): string {
+  return value.replace(/[İIı]/g, "i").normalize("NFD").replace(/\p{M}/gu, "");
+}
+
 export function normalizeForSearch(value: unknown): string {
-  return String(value || "")
+  return foldDiacritics(String(value || ""))
     .toLowerCase()
     .replace(/\s+/g, " ")
     .trim();

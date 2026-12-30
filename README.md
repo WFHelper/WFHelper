@@ -1,4 +1,4 @@
-# WFHelper
+﻿# WFHelper
 
 Unofficial Warframe companion app for Windows and Linux. It reads your
 inventory, prices it with live warframe.market data, scans relic rewards on
@@ -39,9 +39,11 @@ In-game overlays (Warframe in Borderless mode):
 Notifications: in-game whispers, warframe.market DMs and arbitration windows can
 show desktop notifications while you play.
 
-> **Set Warframe's interface language to English.** Relic and riven scans only
-> read English item names. WFHelper's own display language is separate and can
-> be changed in Settings.
+> **Item names and scans follow the game language.** Set **Settings > Item names**
+> to the language Warframe's interface is in: relic and riven scans read the names
+> the game prints on screen, and Windows needs that language's OCR pack. English
+> stays the fallback for untranslated names. WFHelper's display language is
+> separate and can be changed in Settings.
 
 ## Install
 
@@ -132,7 +134,7 @@ The game has no local inventory API, so the first-run wizard offers three
 sources:
 
 - warframe-api-helper (recommended): on Windows it downloads
-  [Sainan/warframe-api-helper](https://github.com/Sainan/warframe-api-helper)
+  [hex-call/warframe-api-helper](https://github.com/hex-call/warframe-api-helper)
   and loads its `inventory.json` snapshots while you play. On Linux this option
   is called "Read from the running game": WFHelper takes the login token from
   the running game and downloads your inventory itself
@@ -180,7 +182,7 @@ pnpm run dist:win   # build the Windows installer (NSIS)
 - [browse.wf](https://browse.wf): extra item icons
 - [sves' arbi analyzer](https://svesk.github.io/arbi/): the arbitration stats
   model this app's analyzer is ported from
-- [Sainan/warframe-api-helper](https://github.com/Sainan/warframe-api-helper):
+- [hex-call/warframe-api-helper](https://github.com/hex-call/warframe-api-helper):
   the inventory snapshot tool
 - AlecaFrame: the `lastData.dat` format the import reads
 

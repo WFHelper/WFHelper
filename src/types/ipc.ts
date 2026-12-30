@@ -822,8 +822,11 @@ export interface RivenStatOption {
 }
 
 export interface RivenBestAttributes {
+  /** English stat names; match scanned stats on these, never on `labels`. */
   positives: string[];
   negatives: string[];
+  /** English name -> game-language label, present only when it differs. */
+  labels?: Record<string, string>;
 }
 
 interface RivenGoodRollsResult {
