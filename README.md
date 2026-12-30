@@ -39,9 +39,11 @@ In-game overlays (Warframe in Borderless mode):
 Notifications: in-game whispers, warframe.market DMs and arbitration windows can
 show desktop notifications while you play.
 
-> **Set Warframe's interface language to English.** Relic and riven scans only
-> read English item names. WFHelper's own display language is separate and can
-> be changed in Settings.
+> **Item names and scans follow the game language.** Set **Settings > Item names**
+> to the language Warframe's interface is in: relic and riven scans read the names
+> the game prints on screen, and Windows needs that language's OCR pack. English
+> stays the fallback for untranslated names. WFHelper's display language is
+> separate and can be changed in Settings.
 
 ## Install
 
